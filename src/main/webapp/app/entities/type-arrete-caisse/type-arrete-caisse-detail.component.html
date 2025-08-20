@@ -1,0 +1,31 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="typeArreteCaisse">
+            <h2><span>Type d'Arrête de Caisse</span>[<b>{{typeArreteCaisse.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{typeArreteCaisse.code}}</span>
+                </dd>
+                <dt><span>Libelle</span></dt>
+                <dd>
+                    <span>{{typeArreteCaisse.libelle}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Annuler</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/type-arrete-caisse', typeArreteCaisse.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span>Modifer</span>
+            </button>
+        </div>
+    </div>
+</div>

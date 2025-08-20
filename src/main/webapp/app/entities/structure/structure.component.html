@@ -1,0 +1,113 @@
+<div>
+    <h2 id="page-heading">
+        <span>Structures</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-structure" [routerLink]="['/structure/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une Structure
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <!-- <div class="container" > -->
+    <div>
+            <div class="panel panel-primary coin" >
+                <div class="panel-body" style="width: 100%">
+                <h3 class="text-on-pannel text-primary"><strong class="text-uppercase"> Recherche </strong></h3>
+                <div id="navcontainer"  [ngClass]="{'list-group-item': true}">
+                        <ul>
+                            <li class="col-sm-12 col-lg-3 col-md-6">
+                                <label  for="field_region">Catégorie</label>
+                                <select  id="field_region"  name="categorie" [(ngModel)]="categorieId" (change)="getStructureByCategorie(categorieId)">
+                                    <option [ngValue]="categorieOption.id" *ngFor="let categorieOption of categories;">{{categorieOption.libelle}}</option> 
+                                </select>
+                            </li>
+                            <li class="col-sm-12 col-lg-3 col-md-6">
+                                <label  for="field_region">Région</label>
+                                <select  id="field_region"  name="region" [(ngModel)]="regionId" (change)="getDepartementByRegion(regionId)">
+                                    <option [ngValue]="regionOption.id" *ngFor="let regionOption of regions; trackBy: trackRegionById">{{regionOption.libelle}}</option> 
+                                </select>
+                            </li>
+                            
+                            <li class="col-sm-12 col-lg-3 col-md-6" >
+                                <label  for="field_departement">Département</label>
+                                <select id="field_departement" name="departement" [(ngModel)]="departementId" (change)="getCommunesByDepartement(departementId)" >
+                                    <!-- <option [ngValue]="null"> </option>  -->
+                                    <option [ngValue]="departementOption.id" *ngFor="let departementOption of departements;">{{departementOption.libelle}}</option> 
+                                </select>
+                            </li>
+                            <li class="col-sm-12 col-lg-3 col-md-6" >
+                                <label  for="field_commune">Commune</label>
+                                <select id="field_commune" name="commune" [(ngModel)]="communeId" (change)="getStructuresByCommune(communeId)" >
+                                    <!-- <option [ngValue]="null" > </option>  -->
+                                    <option [ngValue]="communeOption.id" *ngFor="let communeOption of communes; trackBy: trackCommuneById">{{communeOption.libelle}}</option> 
+                                </select>
+                            </li>                      
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <br/>
+    <div class="table-responsive" *ngIf="structures">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+           <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="type.id"><span>Type</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="commune.id"><span>Commune</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="champIntervention.id"><span>Champ intervention</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let structure of structures ;trackBy: trackId">
+               <!-- <td><a [routerLink]="['/structure', structure.id, 'view' ]">{{structure.id}}</a></td> -->
+                <td>{{structure.code}}</td>
+                <td>{{structure.libelle}}</td>
+                <td>
+                    <div *ngIf="structure.type">
+                        <a [routerLink]="['../type-structure', structure.type?.id, 'view' ]" >{{structure.type?.libelle}}</a>
+                    </div>
+                </td>              
+                <td>{{structure.commune?.libelle}}</td>
+                <td>{{structure.champIntervention?.libelle}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/structure', structure.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/structure', structure.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'structure/'+ structure.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="structures && structures.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <!-- <h2 id="jhi-produit-heading">Create or edit a Produit</h2> -->
+            <div class="form-group" [hidden]="produit.id">
+                    <h2 id="jhi-compte-heading">Ajouter un nouveau Produit</h2>
+                </div>
+                <div class="form-group" [hidden]="!produit.id">
+                    <h2 id="jhi-compte-heading">Modifier ce Produit: <b>{{produit.libelle}}</b></h2>
+            </div>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!produit.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="produit.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="produit.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="produit.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" name="estIdentifiable" id="field_estIdentifiable"
+                                [(ngModel)]="produit.estIdentifiable" />
+                            <label class="custom-control-label" for="field_estIdentifiable">Est Identifiable</label>
+                        </div>                                                                              
+                    </div>
+                    </br>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_categorie">Categorie</label>
+                    <select class="form-control" id="field_categorie" name="categorie" [(ngModel)]="produit.categorie" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="categorieOption.id === produit.categorie?.id ? produit.categorie : categorieOption" *ngFor="let categorieOption of categories; trackBy: trackCategorieById">{{categorieOption.libelle}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

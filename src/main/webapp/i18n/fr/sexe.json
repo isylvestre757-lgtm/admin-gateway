@@ -1,0 +1,9 @@
+{
+    "jhipsterApp": {
+        "Sexe": {
+            "null": "",
+            "HOMME": "HOMME",
+            "FEMME": "FEMME"
+        }
+    }
+}

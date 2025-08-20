@@ -1,0 +1,136 @@
+<div class="animated fadeIn">
+    <!-- <div class="col-8"> -->
+        <form class="form-horizontal" name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            
+            <div>
+
+                <div class="form-group" [hidden]="!etablissementBancaire.id">
+                    <h2 id="jhi-etablissement-bancaire-heading">Modification de l'établissement bancaire: <b>{{etablissementBancaire.libelle}}</b></h2>
+                </div>
+                <div class="form-group" [hidden]="etablissementBancaire.id">
+                    <h2 id="jhi-etablissement-bancaire-heading">Ajout d'un nouvel établissement bancaire</h2>
+                </div>
+            </div>
+            <jhi-alert-error></jhi-alert-error>
+            <!--/.row-->
+            <div class="row">
+     
+                    <div class="col-md-6">
+                    <div class="card">
+                        
+                        <div class="card-header">
+                        <strong>Informations: </strong> Etablissement Bancaire
+                        </div>
+                        
+                            <div class="card-block">
+                                <div class="row justify-content-center">
+                                    <div class="col-8">
+                                            
+                                        <div>
+                                            
+ 
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_sigle">Sigle</label>
+                        <input type="text" class="form-control" name="sigle" id="field_sigle"
+                            [(ngModel)]="etablissementBancaire.sigle" required/>
+                        <div [hidden]="!(editForm.controls.sigle?.dirty && editForm.controls.sigle?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.sigle?.errors?.required">
+                            Champ obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_libelle">Libelle</label>
+                        <input type="text" class="form-control" name="libelle" id="field_libelle"
+                            [(ngModel)]="etablissementBancaire.libelle" required/>
+                        <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.libelle?.errors?.required">
+                            Champ obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_adresse">Adresse</label>
+                        <input type="text" class="form-control" name="adresse" id="field_adresse"
+                            [(ngModel)]="etablissementBancaire.adresse" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_telephone">Telephone</label>
+                        <input type="text" class="form-control" name="telephone" id="field_telephone"
+                            [(ngModel)]="etablissementBancaire.telephone" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+    </div> 
+
+
+    <div class="col-md-6">
+        <div class="card">
+        
+        <div class="card-header">
+            <strong>Informations: </strong> Localisation
+        </div>
+            
+            <div class="card-block">
+                <div class="row justify-content-center">
+                    <div class="col-8">
+                            
+                        <div>
+                            
+                  
+
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_region">Région</label>
+                        <select class="form-control"  id="field_region"  name="region" [(ngModel)]="v_region" required (change)="getDepartementByRegion(v_region.id)">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="regionOption.id === v_region?.id ? v_region : regionOption" *ngFor="let regionOption of regions; trackBy: trackRegionById">{{regionOption.libelle}}</option> 
+                        </select>
+                    </div>
+
+ 
+
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_departement">Département</label>
+                        <select class="form-control" id="field_departement" name="departement" [(ngModel)]="v_departement" required (change)="getCommunesByDepartement(v_departement.id)">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="departementOption.id === v_departement?.id ? v_departement : departementOption" *ngFor="let departementOption of departements;">{{departementOption.libelle}}</option> 
+                        </select>
+                    </div>
+
+                  
+
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_commune">Commune</label>
+                        <select class="form-control" id="field_commune" name="commune" [(ngModel)]="v_commune" required >
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communeOption.id === v_commune?.id ? v_commune : communeOption" *ngFor="let communeOption of communes; trackBy: trackCommuneById">{{communeOption.libelle}}</option> 
+                        </select>
+                    </div>
+
+                </div>
+            
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+            <div class="card-footer outer">
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </div>
+    </form>
+    
+</div>

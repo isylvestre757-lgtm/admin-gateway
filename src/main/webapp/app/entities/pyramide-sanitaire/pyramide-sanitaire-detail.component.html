@@ -1,0 +1,79 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="pyramideSanitaire">
+            <h2><span>Pyramide Sanitaire</span>[<b> {{pyramideSanitaire.libelle}} </b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.code}}</span>
+                </dd>
+                <dt><span>Libelle</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.libelle}}</span>
+                </dd>
+                <dt><span>Contact Nom</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.contactNom}}</span>
+                </dd>
+                <dt><span>Contact Telephone</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.contactTelephone}}</span>
+                </dd>
+                <dt><span>Contact Email</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.contactEmail}}</span>
+                </dd>
+                <dt><span>Adresse Structure</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.adresseStructure}}</span>
+                </dd>
+                <dt><span>Telephone Structure</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.telephoneStructure}}</span>
+                </dd>
+                <dt><span>Email Structure</span></dt>
+                <dd>
+                    <span>{{pyramideSanitaire.emailStructure}}</span>
+                </dd>
+                <dt><span>Niveau</span></dt>
+                <dd>
+                    <div *ngIf="pyramideSanitaire.niveau">
+                        {{pyramideSanitaire.niveau?.libelle}}
+                    </div>
+                </dd>
+                <dt><span>Pyramide Sanitaire</span></dt>
+                <dd>
+                    <div *ngIf="pyramideSanitaire.pyramideSanitaire">
+                      {{pyramideSanitaire.pyramideSanitaire?.libelle}}
+                    </div>
+                </dd>
+                <dt><span>Region</span></dt>
+                <dd>
+                    <div *ngIf="pyramideSanitaire.region">
+                      {{pyramideSanitaire.region?.libelle}}
+                    </div>
+                </dd>
+                <dt><span>Departement</span></dt>
+                <dd>
+                    <div *ngIf="pyramideSanitaire.departement">
+                      {{pyramideSanitaire.departement?.libelle}}
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/pyramide-sanitaire', pyramideSanitaire.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

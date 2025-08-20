@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="typeService">
+            <h2><span>Type de Service</span> [<b> {{typeService.libelle}} </b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{typeService.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{typeService.libelle}}</span>
+                </dd>
+                <dt><span>Catégorie</span></dt>
+                <dd>
+                    <span>{{typeService.categorie}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/type-service', typeService.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-exclusion-service-heading">Create or edit a Exclusion Service</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!exclusionService.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="exclusionService.id" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_serviceOffert">Service Offert</label>
+                    <select class="form-control" id="field_serviceOffert" name="serviceOffert" [(ngModel)]="exclusionService.serviceOffert" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="serviceOffertOption.id === exclusionService.serviceOffert?.id ? exclusionService.serviceOffert : serviceOffertOption" *ngFor="let serviceOffertOption of serviceofferts; trackBy: trackServiceOffertById">{{serviceOffertOption.id}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typeAssureur">Type Assureur</label>
+                    <select class="form-control" id="field_typeAssureur" name="typeAssureur" [(ngModel)]="exclusionService.typeAssureur" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="typeStructureOption.id === exclusionService.typeAssureur?.id ? exclusionService.typeAssureur : typeStructureOption" *ngFor="let typeStructureOption of typestructures; trackBy: trackTypeStructureById">{{typeStructureOption.id}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_gestionnaire">Gestionnaire</label>
+                    <select class="form-control" id="field_gestionnaire" name="gestionnaire" [(ngModel)]="exclusionService.gestionnaire" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="structureOption.id === exclusionService.gestionnaire?.id ? exclusionService.gestionnaire : structureOption" *ngFor="let structureOption of structures; trackBy: trackStructureById">{{structureOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

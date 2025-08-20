@@ -1,0 +1,31 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="categorieOperation">
+            <h2><span>Visualisation de la Catégorie d'Opération</span> [<b>{{categorieOperation.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{categorieOperation.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{categorieOperation.libelle}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/categorie-operation', categorieOperation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier </span>
+            </button>
+        </div>
+    </div>
+</div>

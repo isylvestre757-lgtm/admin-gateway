@@ -1,0 +1,40 @@
+entity Structure{
+
+} 
+
+entity TypeStructure{
+
+} 
+
+entity ServiceOffert{
+    code String required
+    libelle String required
+} 
+ 
+entity TypeService{
+    code String required
+    libelle String required
+} 
+ 
+entity ExclusionService{
+}
+
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    ServiceOffert{typeService} to TypeService   
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    ExclusionService{serviceOffert} to ServiceOffert   
+    ExclusionService{typeAssureur} to TypeStructure    
+    ExclusionService{gestionnaire} to Structure     
+}
+
+skipServer * 
+paginate * with pagination

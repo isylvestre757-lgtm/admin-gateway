@@ -1,0 +1,64 @@
+<div>
+    <h2 id="page-heading">
+        <span>Billetages</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-billetage" [routerLink]="['/billetage/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter un nouveau Billetage
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="billetages">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="typeBilletage.id"><span>Type Billetage</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let billetage of billetages ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/billetage', billetage.id, 'view' ]">{{billetage.id}}</a></td> -->
+                <!-- <td>{{billetage.code}}</td> -->
+                <td>{{billetage.libelle}}</td>
+                <td>
+                    <div *ngIf="billetage.typeBilletage">
+                        <a [routerLink]="['../type-billetage', billetage.typeBilletage?.id, 'view' ]" >{{billetage.typeBilletage?.libelle}}</a>
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/billetage', billetage.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/billetage', billetage.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'billetage/'+ billetage.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    
+   
+</div>

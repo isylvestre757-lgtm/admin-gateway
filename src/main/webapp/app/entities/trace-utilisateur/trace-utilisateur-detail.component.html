@@ -1,0 +1,65 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="traceUtilisateur">
+            <h2><span>Traçage des activités de l'Utilisateur</span></h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Utilisateur</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.personne.prenom}} {{traceUtilisateur.personne.nom}}</span>
+                </dd>
+                <!-- <dt><span>Login</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.userId}}</span>
+                </dd> -->
+                <dt><span>Structure</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.structure.libelle}}</span>
+                </dd>
+                <dt><span>Role</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.role.libelle}}</span>
+                </dd>
+                <dt><span>Action</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.action}}</span>
+                </dd>
+                <dt><span>Nom de la Table</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.tableName}}</span>
+                </dd>
+                <!-- <dt><span>User Insert</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.userInsert}}</span>
+                </dd> -->
+                <dt><span>Date Insertion</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.dateInsert | date:'MM/dd/yyyy'}}</span>
+                </dd>
+                <dt><span>Date dernière modification</span></dt>
+                <dd>
+                    <span>{{traceUtilisateur.dateLastUpdate  | date:'MM/dd/yyyy'}}</span>
+                </dd>
+                <dt><span>Données</span></dt>
+                <dd>
+                    
+            <!-- <span>{{traceUtilisateur.dataObject}}</span>-->
+                </dd>
+            </dl>
+            <br/><br/>
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <!-- <button type="button"
+                    [routerLink]="['/trace-utilisateur', traceUtilisateur.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button> -->
+        </div>
+        <br/><br/><br/>
+    </div>
+</div>

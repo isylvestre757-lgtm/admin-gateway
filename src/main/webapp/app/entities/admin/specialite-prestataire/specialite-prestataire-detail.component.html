@@ -1,0 +1,55 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="specialitePrestataire">
+            <h2><span>Specialite Prestataire</span> {{specialitePrestataire.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Etat</span></dt>
+                <dd>
+                    <span>{{specialitePrestataire.etat}}</span>
+                </dd>
+                <dt><span>Date Creation</span></dt>
+                <dd>
+                    <span>{{specialitePrestataire.dateCreation}}</span>
+                </dd>
+                <dt><span>Id User Insert</span></dt>
+                <dd>
+                    <span>{{specialitePrestataire.idUserInsert}}</span>
+                </dd>
+                <dt><span>Date Last Update</span></dt>
+                <dd>
+                    <span>{{specialitePrestataire.dateLastUpdate}}</span>
+                </dd>
+                <dt><span>Id Last User Update</span></dt>
+                <dd>
+                    <span>{{specialitePrestataire.idLastUserUpdate}}</span>
+                </dd>
+                <dt><span>Specialite</span></dt>
+                <dd>
+                    <div *ngIf="specialitePrestataire.specialiteId">
+                        <a [routerLink]="['/specialite', specialitePrestataire.specialiteId, 'view']">{{specialitePrestataire.specialiteId}}</a>
+                    </div>
+                </dd>
+                <dt><span>Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="specialitePrestataire.prestataireId">
+                        <a [routerLink]="['/prestataire', specialitePrestataire.prestataireId, 'view']">{{specialitePrestataire.prestataireId}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/specialite-prestataire', specialitePrestataire.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

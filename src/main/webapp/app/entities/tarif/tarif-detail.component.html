@@ -1,0 +1,74 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="tarif">
+            <h2><span>Tarif</span>[<b> {{tarif.prestation?.libelle}} </b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Prestation</span></dt>
+                <dd>
+                    <!-- <span>{{tarif.prestation?.libelle}}</span> -->
+                    <div *ngIf="tarif.prestation">
+                        <a [routerLink]="['/prestation', tarif.prestation?.id, 'view']">{{tarif.prestation?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Tarif Min</span></dt>
+                <dd>
+                    <span>{{tarif.tarifMin?.toLocaleString('fr-FR')}}</span>
+                </dd>
+                <dt><span>Tarif Max</span></dt>
+                <dd>
+                    <span>{{tarif.tarifMax?.toLocaleString('fr-FR')}}</span>
+                </dd>
+                <dt><span>Est Fixe</span></dt>
+                <dd>
+                    <div *ngIf="tarif.estFixe">
+                            <span class="badge badge-success">OUI</span>
+                    </div>
+                    <div *ngIf="!tarif.estFixe">
+                            <span class="badge badge-danger">NON</span>
+                    </div>
+                </dd>
+                <dt><span>Est Unitaire</span></dt>
+                <dd>
+                    <div *ngIf="tarif.estUnitaire">
+                        <span class="badge badge-success">OUI</span>
+                    </div>
+                    <div *ngIf="!tarif.estUnitaire">
+                        <span class="badge badge-danger">NON</span>
+                    </div>
+                </dd>
+                <!-- <dt><span>Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="tarif.prestataire">
+                        <a [routerLink]="['/prestataire', tarif.prestataire?.id, 'view']">{{tarif.prestataire?.id}}</a>
+                    </div>
+                </dd> -->
+                <dt><span>Type Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="tarif.typePrestataire">
+                        <a [routerLink]="['/type-prestataire', tarif.typePrestataire?.id, 'view']">{{tarif.typePrestataire?.libelle}}</a>
+                    </div>
+                </dd>
+                <!-- <dt><span>Tarif</span></dt>
+                <dd>
+                    <div *ngIf="tarif.tarif">
+                        <a [routerLink]="['/tarif', tarif.tarif?.id, 'view']">{{tarif.tarif?.id}}</a>
+                    </div>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/tarif', tarif.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

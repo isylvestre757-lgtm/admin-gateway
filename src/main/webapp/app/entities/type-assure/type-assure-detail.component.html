@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="typeAssure">
+            <h2><span>Type Assuré</span> [<b>{{typeAssure.code}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{typeAssure.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{typeAssure.libelle}}</span>
+                </dd>
+                <dt><span>Code Type Structure</span></dt>
+                <dd>
+                    <span>{{typeAssure.codeTypeStructure}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/type-assure', typeAssure.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

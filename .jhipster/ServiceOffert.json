@@ -1,0 +1,38 @@
+{
+    "name": "ServiceOffert",
+    "fields": [
+        {
+            "fieldName": "code",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "libelle",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "typeService",
+            "otherEntityRelationshipName": "serviceOffert",
+            "relationshipName": "typeService",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190423115654",
+    "entityTableName": "service_offert",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

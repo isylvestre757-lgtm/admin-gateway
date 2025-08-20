@@ -1,0 +1,111 @@
+<div>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>Inscription</h1>
+
+            <div class="alert alert-success" *ngIf="success">
+                <strong>Inscription enregistrée!</strong> Veuillez vérifier votre email pour confirmation.
+            </div>
+
+            <div class="alert alert-danger" *ngIf="error">
+                <strong> Inscription échouée!</strong> Veuillez réessayer plus tard.
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorUserExists">
+                <strong>Nom d'utilisateur déjà enregistré!</strong> Veuillez en choisir un autre.
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorEmailExists">
+                <strong>Email déjà utilisé!</strong> Veuillez en choisir un autre.
+            </div>
+
+            <div class="alert alert-danger" *ngIf="doNotMatch">
+                Le mot de passe et sa confirmation ne correspondent pas!
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form name="form" role="form" (ngSubmit)="register()" #registerForm="ngForm" *ngIf="!success">
+                <div class="form-group">
+                    <label class="form-control-label" for="login">Login</label>
+                    <input type="text" class="form-control" [(ngModel)]="registerAccount.login" id="login" name="login" #login="ngModel" placeholder="Votre login"
+                            required minlength="1" maxlength="50" pattern="^[_.@A-Za-z0-9-]*$">
+                    <div *ngIf="login.dirty && login.invalid">
+                        <small class="form-text text-danger" *ngIf="login.errors.required">
+                            Votre login est requis.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="login.errors.minlength">
+                               Votre login doit comporter au moins 1 caractère.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="login.errors.maxlength">
+                               Votre login ne peut pas dépasser 50 caractères.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="login.errors.pattern">
+                              Votre login ne peut contenir que des lettres et des chiffres.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="email">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" #email="ngModel" placeholder="Votre email"
+                            [(ngModel)]="registerAccount.email" minlength=5 maxlength=254 email required>
+                    <div *ngIf="email.dirty && email.invalid">
+                        <small class="form-text text-danger" *ngIf="email.errors.required">
+                            Votre email est requis.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="email.errors.invalid">
+                            Votre email est invalide.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="email.errors.minlength">
+                            Votre email doit comporter au moins 5 caractères.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="email.errors.maxlength">
+                            Votre email ne peut pas dépasser 100 caractères.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="password">Nouveau mot de passe</label>
+                    <input type="password" class="form-control" id="password" name="password" #password="ngModel" placeholder="Nouveau mot de passe"
+                            [(ngModel)]="registerAccount.password" minlength=4 maxlength=50 required>
+                    <div *ngIf="password.dirty && password.invalid">
+                        <small class="form-text text-danger" *ngIf="password.errors.required">
+                            Votre mot de passe est requis.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="password.errors.minlength">
+                            Votre mot de passe doit comporter au moins 4 caractères.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="password.errors.maxlength">
+                            Votre mot de passe ne peut pas dépasser 50 caractères.
+                        </small>
+                    </div>
+                    <jhi-password-strength-bar [passwordToCheck]="registerAccount.password"></jhi-password-strength-bar>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="confirmPassword">Confirmation du nouveau mot de passe</label>
+                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" #confirmPasswordInput="ngModel" placeholder="Confirmez le nouveau mot de passe"
+                            [(ngModel)]="confirmPassword" minlength=4 maxlength=50 required>
+                    <div *ngIf="confirmPasswordInput.dirty && confirmPasswordInput.invalid">
+                        <small class="form-text text-danger" *ngIf="confirmPasswordInput.errors.required">
+                            Votre mot de passe de confirmation est requis.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="confirmPasswordInput.errors.minlength">
+                            Votre mot de passe de confirmation doit comporter au moins 4 caractères.
+                        </small>
+                        <small class="form-text text-danger" *ngIf="confirmPasswordInput.errors.maxlength">
+                            Votre mot de passe de confirmation ne peut pas dépasser 50 caractères.
+                        </small>
+                    </div>
+                </div>
+
+                <button type="submit" [disabled]="registerForm.form.invalid" class="btn btn-primary">S'inscrire</button>
+            </form>
+            <p></p>
+            <div class="alert alert-warning">
+                <span>Si vous voulez vous </span>
+                <a class="alert-link" (click)="openLogin()"> connectez</a><span>, vous pouvez essayer les comptes par défaut:<br/>- Administrateur (login="admin" et mot de passe="admin") <br/>- Utilisateur (login="user" et mot de passe="user").</span>
+            </div>
+        </div>
+    </div>
+</div>

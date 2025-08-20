@@ -1,0 +1,54 @@
+<div>
+    <h2 id="page-heading">
+        <span>Pyramide Sanitaire </span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-pyramide-sanitaire" [routerLink]="['/pyramide-sanitaire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Ajouter une nouvelle Pyramide Sanitaire
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+
+    <input #gb type="text" pInputText size="50" placeholder="Rechercher par nom"> 
+    <!-- <button type="button" class="btn btn-link" (click)="gb.value=''">Effacer</button> -->
+    </br></br>
+    <ay-treeTable [value]="nodesP.data" [globalFilter]="gb" selectionMode="single" [(selection)]="selectedRows"
+                    (onNodeSelect)="nodeSelect($event)" [tableStyle]="{'table-layout': 'fixed'}">
+        <ay-column field="item" header="Hiérarchie Pyramide Administrative">
+            <ng-template let-col let-node="rowData" pTemplate="body">
+                <span>{{node.data[col.field]}}</span>
+            </ng-template>
+        </ay-column>
+        <ay-column field="tutelle" header="">
+            
+        </ay-column>
+        <ay-column field="id" header="">
+            <ng-template let-col let-node="rowData" pTemplate="body" >
+                <button type="submit" style="float: right;"
+                    [routerLink]="['/pyramide-sanitaire', node.data[col.field], 'view' ]"
+                            class="btn btn-info btn-sm">
+                        <fa-icon [icon]="'eye'"></fa-icon>
+                        <span class="d-none d-md-inline">Détails</span>
+                    </button>
+                <button type="submit" style="float: right;"
+                    [routerLink]="['/pyramide-sanitaire', node.data[col.field], 'edit']"
+                        class="btn btn-primary btn-sm">
+                    <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                    <span class="d-none d-md-inline">Modifier</span>
+                </button>
+                <!-- <button type="submit" disabled
+                        [routerLink]="['/', 'pyramide-sanitaire', { outlets: { popup: node.data[col.field] + '/delete'} }]"
+                        replaceUrl="true"
+                        queryParamsHandling="merge"
+                        class="btn btn-danger btn-sm">
+                    <fa-icon [icon]="'times'"></fa-icon>
+                    <span class="d-none d-md-inline">Supprimer</span>
+                </button> -->
+            </ng-template>
+        </ay-column>
+    </ay-treeTable>
+
+    <br/>
+</div>

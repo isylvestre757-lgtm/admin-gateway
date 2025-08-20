@@ -1,0 +1,98 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-population-heading">Create or edit a Population</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!population.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="population.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateInsert">Date Insert</label>
+                    <div class="input-group">
+                        <input id="field_dateInsert" type="text" class="form-control" name="dateInsert" ngbDatepicker  #dateInsertDp="ngbDatepicker" [(ngModel)]="population.dateInsert"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateInsertDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateUpdate">Date Update</label>
+                    <div class="input-group">
+                        <input id="field_dateUpdate" type="text" class="form-control" name="dateUpdate" ngbDatepicker  #dateUpdateDp="ngbDatepicker" [(ngModel)]="population.dateUpdate"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateUpdateDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userInsert">User Insert</label>
+                    <input type="number" class="form-control" name="userInsert" id="field_userInsert"
+                        [(ngModel)]="population.userInsert" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userUpdate">User Update</label>
+                    <input type="number" class="form-control" name="userUpdate" id="field_userUpdate"
+                        [(ngModel)]="population.userUpdate" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_version">Version</label>
+                    <input type="number" class="form-control" name="version" id="field_version"
+                        [(ngModel)]="population.version" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_nbHomme">Nb Homme</label>
+                    <input type="number" class="form-control" name="nbHomme" id="field_nbHomme"
+                        [(ngModel)]="population.nbHomme" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_nbFemme">Nb Femme</label>
+                    <input type="number" class="form-control" name="nbFemme" id="field_nbFemme"
+                        [(ngModel)]="population.nbFemme" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_nbTotal">Nb Total</label>
+                    <input type="number" class="form-control" name="nbTotal" id="field_nbTotal"
+                        [(ngModel)]="population.nbTotal" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_populCible">Popul Cible</label>
+                    <input type="number" class="form-control" name="populCible" id="field_populCible"
+                        [(ngModel)]="population.populCible" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_anneeRecensement">Annee Recensement</label>
+                    <input type="number" class="form-control" name="anneeRecensement" id="field_anneeRecensement"
+                        [(ngModel)]="population.anneeRecensement" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_localite">Localite</label>
+                    <select class="form-control" id="field_localite" name="localite" [(ngModel)]="population.localite" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="localiteOption.id === population.localite?.id ? population.localite : localiteOption" *ngFor="let localiteOption of localites; trackBy: trackLocaliteById">{{localiteOption.id}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_zoneGeographique">Zone Geographique</label>
+                    <select class="form-control" id="field_zoneGeographique" name="zoneGeographique" [(ngModel)]="population.zoneGeographique" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="tableValeurOption.id === population.zoneGeographique?.id ? population.zoneGeographique : tableValeurOption" *ngFor="let tableValeurOption of tablevaleurs; trackBy: trackTableValeurById">{{tableValeurOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

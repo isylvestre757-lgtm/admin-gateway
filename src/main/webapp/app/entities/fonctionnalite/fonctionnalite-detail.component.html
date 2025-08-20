@@ -1,0 +1,41 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="fonctionnalite">
+            <h2><span>Fonctionnalité</span> [<b>{{fonctionnalite.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{fonctionnalite.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{fonctionnalite.libelle}}</span>
+                </dd>
+                <dt><span>Description</span></dt>
+                <dd>
+                    <span>{{fonctionnalite.description}}</span>
+                </dd>
+                <dt><span>Module</span></dt>
+                <dd>
+                    <div *ngIf="fonctionnalite.module">
+                        <a [routerLink]="['/module', fonctionnalite.module?.id, 'view']">{{fonctionnalite.module?.libelle}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/fonctionnalite', fonctionnalite.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="unitePrestation">
+            <h2><span>Unite Prestation</span> [<b>{{unitePrestation.unite}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{unitePrestation.code}}</span>
+                </dd>
+                <dt><span>Unite</span></dt>
+                <dd>
+                    <span>{{unitePrestation.unite}}</span>
+                </dd>
+
+                <dt><span>Niveau</span></dt>
+                <dd>
+                 
+                    <span>
+                    
+                        <label *ngIf="unitePrestation.estPS">PS</label>
+                        <label *ngIf="unitePrestation.estCS">CS</label>
+                        <label *ngIf="unitePrestation.estEPS">EPS</label>
+                     
+                </span>
+                </dd>
+                
+                <dd>
+                    
+                    <div *ngIf="prestations">
+                        <dt><span>Liste des Prestations</span></dt>
+                        <hr>
+                        <ul class="hauteur">
+            
+                            <ng-container *ngFor="let prestation of  prestations" >
+                                <li>{{prestation.libelle}}</li>
+                            </ng-container>
+                        </ul>
+
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/unite-prestation', unitePrestation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

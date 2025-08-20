@@ -1,0 +1,105 @@
+<div class="jumbotron">
+    <div class="row w-100">
+        <div class="col-md-3">
+            <div class="card border-info mx-sm-1 p-3">
+                <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users"
+                        aria-hidden="true"></span></div>
+                <div class="text-info text-center mt-3">
+                    <h2>Utilisateurs</h2>
+                </div>
+                <div class="text-info text-center mt-2">
+                    <h1>{{totalPersonnes}}</h1>
+                </div>
+                <div class="text-info text-center">
+                    <!-- <a [routerLink]="['/dashbord/utilisateurs']">
+                            <u> Détails</u> <br>
+                              <span class="fa fa-eye mt-4" aria-hidden="true"></span> 
+                        </a> -->
+                    <!-- <span class="badge badge-pill badge-primary" >Tout:&nbsp;
+                                <span class="badge badge-pill badge-light">3</span></span>&nbsp;<br/> -->
+                    <span class="badge badge-pill badge-success">Récemment connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{userRecementConnecte}}</span></span>&nbsp;
+                    <span class="badge badge-pill badge-warning">Jamais connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{userJamaisConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-danger">Désactivé:&nbsp;
+                        <span class="badge badge-pill badge-light">{{userDesactive}}</span></span>&nbsp;<br /><br />
+                    <a (click)="openUsers()">
+                        <u> Détails</u> <br>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success mx-sm-1 p-3">
+                <div class="card border-success shadow text-center text-success p-3 my-card"><span
+                        class="fa fa-user-circle" aria-hidden="true"></span></div>
+                <div class="text-success text-center mt-3">
+                    <h2>Prestataires</h2>
+                </div>
+                <div class="text-success text-center mt-2">
+                    <h1>{{totalPrestataires}}</h1>
+                </div>
+                <div class="text-success text-center">
+                    <span class="badge badge-pill badge-success">Récemment connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{prestataireRecementConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-warning">Jamais connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{prestataireJamaisConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-danger">Désactivé:&nbsp;
+                        <span class="badge badge-pill badge-light">{{prestataireDesactive}}</span></span>&nbsp;<br /><br />
+                    <!-- <a [routerLink]="['/dashbord/prestataires']">
+                      <u> Détails</u> <br> 
+                      <span class="fa fa-eye mt-3" aria-hidden="true"></span>
+                    </a> -->
+                    <a (click)="openPrestataires()">
+                        <u> Détails</u> <br>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning mx-sm-1 p-3">
+                <div class="card border-warning shadow text-center text-warning p-3 my-card"><span class="fa fa-user-circle"
+                        aria-hidden="true"></span></div>
+                <div class="text-warning text-center mt-3">
+                    <h2>Assureurs</h2>
+                </div>
+                <div class="text-warning text-center mt-2">
+                    <h1>{{totatlAssureurs}}</h1>
+                </div>
+                <div class="text-warning text-center">
+                    <span class="badge badge-pill badge-success">Récemment connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{assureurRecementConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-warning">Jamais connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{assureurJamaisConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-danger">Désactivé:&nbsp;
+                        <span class="badge badge-pill badge-light">{{assureurDesactive}}</span></span>&nbsp;<br /><br />
+                    <!-- <a [routerLink]="['/dashbord/assureurs']">
+                        <u> Détails</u> <br> 
+                        <span class="fa fa-eye mt-3" aria-hidden="true"></span>
+                    </a> -->
+                    <a (click)="openAssureurs()">
+                        <u> Détails</u> <br>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+              <div class="card border-danger mx-sm-1 p-3">
+                  <div class="card border-danger shadow text-center text-danger p-3 my-card" ><span class="fa fa-user-circle" aria-hidden="true"></span></div>
+                  <div class="text-danger text-center mt-3"><h2>Régimes</h2></div>
+                  <div class="text-danger text-center mt-2"><h1>{{totalRegimes}}</h1></div>
+                  <div class="text-danger text-center">
+                    <span class="badge badge-pill badge-success">Récemment connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{regimeRecementConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-warning">Jamais connecté:&nbsp;
+                        <span class="badge badge-pill badge-light">{{regimeJamaisConnecte}}</span></span>&nbsp;<br />
+                    <span class="badge badge-pill badge-danger">Désactivé:&nbsp;
+                        <span class="badge badge-pill badge-light">{{regimeDesactive}}</span></span>&nbsp;<br /><br />
+                    <a (click)="openRegimes()">
+                        <u> Détails</u> <br>
+                    </a>
+                </div>
+                </div>
+          </div>
+    </div>
+</div>

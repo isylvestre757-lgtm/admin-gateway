@@ -1,0 +1,37 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="pointFacturation">
+            <h2><span>Point Facturation</span> [<b> {{pointFacturation.libelle}} </b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{pointFacturation.code}}</span>
+                </dd>
+                <dt><span>Libelle</span></dt>
+                <dd>
+                    <span>{{pointFacturation.libelle}}</span>
+                </dd>
+                <dt><span>Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="pointFacturation.prestataire">
+                        <a [routerLink]="['/prestataire', pointFacturation.prestataire?.id, 'view']">{{pointFacturation.prestataire?.structure?.libelle}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/point-facturation', pointFacturation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

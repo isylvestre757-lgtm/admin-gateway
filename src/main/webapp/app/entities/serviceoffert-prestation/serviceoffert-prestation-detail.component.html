@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="serviceoffertPrestation">
+            <h2><span>Serviceoffert Prestation</span> {{serviceoffertPrestation.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Service Offert</span></dt>
+                <dd>
+                    <div *ngIf="serviceoffertPrestation.serviceOffert">
+                        <a [routerLink]="['/service-offert', serviceoffertPrestation.serviceOffert?.id, 'view']">{{serviceoffertPrestation.serviceOffert?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Prestation</span></dt>
+                <dd>
+                    <div *ngIf="serviceoffertPrestation.prestation">
+                        <a [routerLink]="['/prestation', serviceoffertPrestation.prestation?.id, 'view']">{{serviceoffertPrestation.prestation?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/serviceoffert-prestation', serviceoffertPrestation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

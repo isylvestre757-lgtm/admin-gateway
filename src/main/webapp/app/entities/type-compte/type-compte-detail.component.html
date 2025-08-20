@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="typeCompte">
+            <h2><span>Type de Compte</span> [<b>{{typeCompte.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{typeCompte.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{typeCompte.libelle}}</span>
+                </dd>
+                <dt><span>Niveau</span></dt>
+                <dd>
+                    <span>{{typeCompte.niveau}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/type-compte', typeCompte.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span>Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

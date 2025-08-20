@@ -1,0 +1,79 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-trace-utilisateur-heading">Create or edit a Trace Utilisateur</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!traceUtilisateur.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="traceUtilisateur.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userId">User Id</label>
+                    <input type="number" class="form-control" name="userId" id="field_userId"
+                        [(ngModel)]="traceUtilisateur.userId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_personneId">Personne Id</label>
+                    <input type="number" class="form-control" name="personneId" id="field_personneId"
+                        [(ngModel)]="traceUtilisateur.personneId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_structureId">Structure Id</label>
+                    <input type="number" class="form-control" name="structureId" id="field_structureId"
+                        [(ngModel)]="traceUtilisateur.structureId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_roleId">Role Id</label>
+                    <input type="number" class="form-control" name="roleId" id="field_roleId"
+                        [(ngModel)]="traceUtilisateur.roleId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_action">Action</label>
+                    <input type="text" class="form-control" name="action" id="field_action"
+                        [(ngModel)]="traceUtilisateur.action" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tableName">Table Name</label>
+                    <input type="text" class="form-control" name="tableName" id="field_tableName"
+                        [(ngModel)]="traceUtilisateur.tableName" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userInsert">User Insert</label>
+                    <input type="number" class="form-control" name="userInsert" id="field_userInsert"
+                        [(ngModel)]="traceUtilisateur.userInsert" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateInsert">Date Insert</label>
+                    <div class="input-group">
+                        <input id="field_dateInsert" type="text" class="form-control" name="dateInsert" ngbDatepicker  #dateInsertDp="ngbDatepicker" [(ngModel)]="traceUtilisateur.dateInsert"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateInsertDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateLastUpdate">Date Last Update</label>
+                    <div class="input-group">
+                        <input id="field_dateLastUpdate" type="text" class="form-control" name="dateLastUpdate" ngbDatepicker  #dateLastUpdateDp="ngbDatepicker" [(ngModel)]="traceUtilisateur.dateLastUpdate"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateLastUpdateDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

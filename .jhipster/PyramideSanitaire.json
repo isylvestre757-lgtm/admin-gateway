@@ -1,0 +1,91 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "niveau",
+            "otherEntityName": "tableValeur",
+            "relationshipType": "many-to-one",
+            "relationshipValidateRules": [
+                "required"
+            ],
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": true,
+            "otherEntityRelationshipName": "pyramideSanitaire"
+        },
+        {
+            "relationshipName": "pyramideSanitaire",
+            "otherEntityName": "pyramideSanitaire",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": true,
+            "otherEntityRelationshipName": "pyramideSanitaire"
+        },
+        {
+            "relationshipName": "region",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "pyramideSanitaire",
+            "otherEntityRelationshipNameUndefined": true
+        },
+        {
+            "relationshipName": "departement",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "pyramideSanitaire",
+            "otherEntityRelationshipNameUndefined": true
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "code",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required",
+                "unique"
+            ]
+        },
+        {
+            "fieldName": "libelle",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required",
+                "unique"
+            ]
+        },
+        {
+            "fieldName": "contactNom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "contactTelephone",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "contactEmail",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "adresseStructure",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "telephoneStructure",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "emailStructure",
+            "fieldType": "String"
+        }
+    ],
+    "changelogDate": "20191016114237",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "pyramide_sanitaire",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

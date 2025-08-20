@@ -1,0 +1,32 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "tableValeur",
+            "otherEntityName": "tableValeur",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipName": "structure",
+            "otherEntityName": "structure",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "valeur",
+            "fieldType": "String"
+        }
+    ],
+    "changelogDate": "20190719120021",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "parametrage_structure",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

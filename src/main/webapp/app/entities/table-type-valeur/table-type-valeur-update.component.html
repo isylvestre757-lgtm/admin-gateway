@@ -1,0 +1,39 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <!-- <h2 id="jhi-table-type-valeur-heading">Create or edit a Table Type Valeur</h2> -->
+            <div class="form-group" [hidden]="tableTypeValeur.id">
+                <h2 id="jhi-table-type-valeur-heading">Ajouter une table type valeur</h2>
+            </div>
+            <div class="form-group" [hidden]="!tableTypeValeur.id">
+                <h2 id="jhi-table-type-valeur-heading">Modifier cette table type valeur: <b>{{tableTypeValeur.libelle}}</b></h2>
+            </div>   
+            <div>
+                <jhi-alert></jhi-alert>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="tableTypeValeur.code" required />
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="tableTypeValeur.libelle" required />
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

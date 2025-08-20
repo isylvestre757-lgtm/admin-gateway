@@ -1,0 +1,39 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="parametrageStructure">
+            <h2><span>Parametrage Structure</span> {{parametrageStructure.valeur}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Valeur</span></dt>
+                <dd>
+                    <span>{{parametrageStructure.valeur}}</span>
+                </dd>
+                <dt><span>Table Valeur</span></dt>
+                <dd>
+                    <div *ngIf="parametrageStructure.tableValeur">
+                        <a [routerLink]="['/table-valeur', parametrageStructure.tableValeur?.id, 'view']">{{parametrageStructure.tableValeur?.libelle}}</a>
+                    </div>
+                </dd>
+                <!-- <dt><span>Structure</span></dt>
+                <dd>
+                    <div *ngIf="parametrageStructure.structure">
+                        <a [routerLink]="['/structure', parametrageStructure.structure?.id, 'view']">{{parametrageStructure.structure?.id}}</a>
+                    </div>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/parametrage-structure', parametrageStructure.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

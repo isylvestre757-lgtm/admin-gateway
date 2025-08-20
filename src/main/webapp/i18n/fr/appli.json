@@ -1,0 +1,23 @@
+{
+    "jhipsterApp": {
+        "appli": {
+            "home": {
+                "title": "Applis",
+                "createLabel": "Créer un nouveau Appli",
+                "createOrEditLabel": "Créer ou éditer un Appli"
+            },
+            "created": "Un nouveau Appli a été créé avec l'identifiant {{ param }}",
+            "updated": "Le Appli avec l'identifiant {{ param }} a été mis à jour",
+            "deleted": "Le Appli avec l'identifiant {{ param }} a été supprimé",
+            "delete": {
+                "question": "Etes-vous certain de vouloir supprimer le Appli {{ id }} ?"
+            },
+            "detail": {
+                "title": "Appli"
+            },
+            "name": "Name",
+            "description": "Description",
+            "module": "Module"
+        }
+    }
+}

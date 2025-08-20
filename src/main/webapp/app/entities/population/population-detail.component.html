@@ -1,0 +1,75 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="population">
+            <h2><span>Population</span> {{population.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Date Insert</span></dt>
+                <dd>
+                    <span>{{population.dateInsert}}</span>
+                </dd>
+                <dt><span>Date Update</span></dt>
+                <dd>
+                    <span>{{population.dateUpdate}}</span>
+                </dd>
+                <dt><span>User Insert</span></dt>
+                <dd>
+                    <span>{{population.userInsert}}</span>
+                </dd>
+                <dt><span>User Update</span></dt>
+                <dd>
+                    <span>{{population.userUpdate}}</span>
+                </dd>
+                <dt><span>Version</span></dt>
+                <dd>
+                    <span>{{population.version}}</span>
+                </dd>
+                <dt><span>Nb Homme</span></dt>
+                <dd>
+                    <span>{{population.nbHomme}}</span>
+                </dd>
+                <dt><span>Nb Femme</span></dt>
+                <dd>
+                    <span>{{population.nbFemme}}</span>
+                </dd>
+                <dt><span>Nb Total</span></dt>
+                <dd>
+                    <span>{{population.nbTotal}}</span>
+                </dd>
+                <dt><span>Popul Cible</span></dt>
+                <dd>
+                    <span>{{population.populCible}}</span>
+                </dd>
+                <dt><span>Annee Recensement</span></dt>
+                <dd>
+                    <span>{{population.anneeRecensement}}</span>
+                </dd>
+                <dt><span>Localite</span></dt>
+                <dd>
+                    <div *ngIf="population.localite">
+                        <a [routerLink]="['/localite', population.localite?.id, 'view']">{{population.localite?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Zone Geographique</span></dt>
+                <dd>
+                    <div *ngIf="population.zoneGeographique">
+                        <a [routerLink]="['/table-valeur', population.zoneGeographique?.id, 'view']">{{population.zoneGeographique?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/population', population.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

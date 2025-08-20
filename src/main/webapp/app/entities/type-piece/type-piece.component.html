@@ -1,0 +1,57 @@
+<div>
+    <h2 id="page-heading">
+        <span>Type Pièces</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-type-piece" [routerLink]="['/type-piece/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter un nouveau Type Pièce
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="typePieces">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let typePiece of typePieces | orderBy:'libelle' ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/type-piece', typePiece.id, 'view' ]">{{typePiece.id}}</a></td> -->
+                <td>{{typePiece.code}}</td>
+                <td>{{typePiece.libelle}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/type-piece', typePiece.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/type-piece', typePiece.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'type-piece/'+ typePiece.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    
+</div>

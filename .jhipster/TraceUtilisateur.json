@@ -1,0 +1,52 @@
+{
+    "name": "TraceUtilisateur",
+    "fields": [
+        {
+            "fieldName": "userId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "personneId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "structureId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "roleId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "action",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "tableName",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "userInsert",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "dateInsert",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "dateLastUpdate",
+            "fieldType": "LocalDate"
+        }
+    ],
+    "relationships": [],
+    "changelogDate": "20190517154049",
+    "entityTableName": "trace_utilisateur",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

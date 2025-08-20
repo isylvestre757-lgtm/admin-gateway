@@ -1,0 +1,130 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="role.id">
+                <h2 id="jhi-role-heading">Ajouter un nouveau Rôle</h2>
+            </div>
+            <div class="form-group" [hidden]="!role.id">
+                <h2 id="jhi-role-heading">Modifier ce Rôle</h2>
+            </div>             
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!role.id">
+                    <label hidden for="id">ID</label>
+                    <input hidden type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="role.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="role.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="role.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_categorie">Catégorie</label>
+                    <select class="form-control" name="categorie" id="field_categorie" [(ngModel)]="v_categorie" required (change)="getTypestructuresCategorie(v_categorie)">
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="categorieOption.id" *ngFor="let categorieOption of categories; trackBy: trackCategorieById">{{categorieOption.libelle}}</option> 
+                    </select>
+                    <div [hidden]="!(editForm.controls.categorie?.dirty && editForm.controls.categorie?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.categorie?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typestructure">Type Structure</label>
+                    <select class="form-control" name="typestructure" id="field_typestructure" [(ngModel)]="v_typestructure"  required>
+                        <option [ngValue]="null"></option>
+                        <!-- <option [ngValue]="typestructureOption.id" *ngFor="let typestructureOption of typestructuresCategorie; trackBy: trackStructureById">{{typestructureOption.libelle}}</option>  -->
+                        <option [ngValue]="typeStructureOption.id === v_typestructure?.id ? v_typestructure : typeStructureOption" *ngFor="let typeStructureOption of typestructuresCategorie; trackBy: trackTypeStructureById">{{typeStructureOption.libelle}}</option>
+                    
+                    </select>
+                    <div [hidden]="!(editForm.controls.typestructure?.dirty && editForm.controls.typestructure?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.typestructure?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_description">Description</label>
+                    <textarea type="text" class="form-control" name="description" id="field_description"
+                        [(ngModel)]="role.description" ></textarea>
+                        
+                    <!-- <input type="text" class="form-control" name="description" id="field_description"
+                        [(ngModel)]="role.description" /> -->
+                </div>
+
+                <!-- <div [ngClass]="{'list-group-item': true, 'form-group': true}">
+                    <label for="id">Liste des actions</label>
+                    <div [ngClass]="{'list-group-item': true, 'form-group': true}">
+                        <div class="form-check" *ngFor="let actionOption of actions; trackBy: trackActionById" >
+                            <label class="form-check-label" for="actionOption{{actionOption.id}}">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="actionOption{{actionOption.id}}"
+                                    name="actionsChoisies"
+                                    [(ngModel)]="permission.actionsChoisies"
+                                    (change)="choixAction(actionOption.id)">
+                                 {{actionOption.libelle}}
+                            </label>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- <div [ngClass]="{'list-group-item': true, 'form-group': true}">
+                    <label for="id">Liste des actions</label>
+                    <div [ngClass]="{'list-group-item': true, 'form-group': true}">
+                        <div class="form-check" *ngFor="let actionOption of actions; trackBy: trackActionById" >
+                            <label class="form-check-label" for="actionOption{{actionOption.id}}">
+                                <input
+                                    [(ngModel)]="actionsChoisies"
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="actionOption{{actionOption.id}}"
+                                    name="actions">
+                                    {{actionOption.libelle}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="field_action">Actions</label>
+                    <select class="form-control" id="field_action" multiple name="actionsChoisies" [(ngModel)]="actionsChoisies">
+                        <option [ngValue]="getSelected(role.actions, actionOption)" *ngFor="let actionOption of actions; trackBy: trackActionById">{{actionOption.libelle}}</option>
+                    </select>
+                </div> -->
+    
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

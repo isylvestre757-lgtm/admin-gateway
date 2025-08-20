@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-serviceoffert-prestation-heading">Create or edit a Serviceoffert Prestation</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!serviceoffertPrestation.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="serviceoffertPrestation.id" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_serviceOffert">Service Offert</label>
+                    <select class="form-control" id="field_serviceOffert" name="serviceOffert" [(ngModel)]="serviceoffertPrestation.serviceOffert" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="serviceOffertOption.id === serviceoffertPrestation.serviceOffert?.id ? serviceoffertPrestation.serviceOffert : serviceOffertOption" *ngFor="let serviceOffertOption of serviceofferts; trackBy: trackServiceOffertById">{{serviceOffertOption.id}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_prestation">Prestation</label>
+                    <select class="form-control" id="field_prestation" name="prestation" [(ngModel)]="serviceoffertPrestation.prestation" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="prestationOption.id === serviceoffertPrestation.prestation?.id ? serviceoffertPrestation.prestation : prestationOption" *ngFor="let prestationOption of prestations; trackBy: trackPrestationById">{{prestationOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+{
+    "jhipsterApp": {
+        "typeStructure": {
+            "home": {
+                "title": "TypeStructures",
+                "createLabel": "Créer un nouveau Type Structure",
+                "createOrEditLabel": "Créer ou éditer un Type Structure"
+            },
+            "created": "Un nouveau Type Structure a été créé avec l'identifiant {{ param }}",
+            "updated": "Le Type Structure avec l'identifiant {{ param }} a été mis à jour",
+            "deleted": "Le Type Structure avec l'identifiant {{ param }} a été supprimé",
+            "delete": {
+                "question": "Etes-vous certain de vouloir supprimer le Type Structure {{ id }} ?"
+            },
+            "detail": {
+                "title": "Type Structure"
+            },
+            "code": "Code",
+            "libel": "Libel",
+            "structure": "Structure"
+        }
+    }
+}

@@ -1,0 +1,107 @@
+<div>
+    <h2 id="page-heading">
+        <span>Traçage des Utilisateurs</span>
+        <!-- <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-trace-utilisateur" [routerLink]="['/trace-utilisateur/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Create new Trace Utilisateur
+            </span>
+        </button> -->
+    </h2>
+    <h4>Recherche</h4>
+    <div id="navcontainer" [ngClass]="{'list-group-item': true}">
+        <ul>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_appli">Type Structure</label>
+                <select name="typePrestataireId" id="field_typePrestataireId">
+                    <option [ngValue]="null"></option>
+                </select>
+            </li>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_appli">Structure</label>
+                <select name="prestataireId" id="field_prestataireId">
+                    <option [ngValue]="null"></option>
+                </select>
+            </li>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_appli">Mots clés</label>
+                <select name="motscleId" id="field_motscleId" >
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="null">Prénom</option>
+                    <option [ngValue]="null">Nom</option>
+                    <option [ngValue]="null">Login</option>
+                    <option [ngValue]="null">Nom de Table</option>
+                    <option [ngValue]="null">Action</option>
+                    
+                </select>
+            </li>
+        </ul>
+    </div> 
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="traceUtilisateurs">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="structureId" width="20%"><span>Structure</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="roleId" width="15%"><span>Role</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="personneId" width="15%"><span>Utilisateur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="userId" width="10%"><span>Login</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="action" width="40%"><span>Action</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="tableName" width="10%"><span>Nom de la Table</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="userInsert"><span>User Insertion</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="dateInsert"><span>Date Insertion</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="dateLastUpdate"><span>Date dernière modification</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let traceUtilisateur of traceUtilisateurs ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/trace-utilisateur', traceUtilisateur.id, 'view' ]">{{traceUtilisateur.id}}</a></td> -->
+                <td>{{traceUtilisateur.structure.libelle}}</td>
+                <td>{{traceUtilisateur.role.libelle}}</td>
+                <td>{{traceUtilisateur.personne.prenom}} {{traceUtilisateur.personne.nom}}</td>
+                <!-- <td>{{traceUtilisateur.userId}}</td> -->
+                <td>{{traceUtilisateur.action}}</td>
+                <td>{{traceUtilisateur.tableName}}</td>
+                <!-- <td>{{traceUtilisateur.userInsert}}</td> -->
+                <!-- <td>{{traceUtilisateur.dateInsert | date:'mediumDate'}}</td> -->
+                <!-- <td>{{traceUtilisateur.dateLastUpdate | date:'mediumDate'}}</td> -->
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/trace-utilisateur', traceUtilisateur.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <!-- <button type="submit"
+                                [routerLink]="['/trace-utilisateur', traceUtilisateur.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Edit</span>
+                        </button> -->
+                        <!-- <button type="submit"
+                                [routerLink]="['/', 'trace-utilisateur', { outlets: { popup: traceUtilisateur.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Delete</span>
+                        </button> -->
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="traceUtilisateurs && traceUtilisateurs.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

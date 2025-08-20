@@ -1,0 +1,142 @@
+<div class="row justify-content-center">
+    <div class="col-10">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="medicament.id">
+                <h2 id="jhi-medicament-heading">Ajouter un nouveau Médicament</h2>
+            </div>
+            <div class="form-group" [hidden]="!medicament.id">
+                <h2 id="jhi-medicament-heading">Modifier ce Médicament: <b>{{medicament.nomCommercial}}</b></h2>
+            </div>             
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <br/><br/>
+                <div class="form-row mb-4">
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Nom Commercial -->
+                        <label class="form-control-label" for="field_nomCommercial">Nom Commercial</label>
+                        <input type="text" class="form-control" name="nomCommercial" id="field_nomCommercial"
+                                    [(ngModel)]="medicament.nomCommercial" required/>
+                        <div [hidden]="!(editForm.controls.nomCommercial?.dirty && editForm.controls.nomCommercial?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.nomCommercial?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- DCI -->
+                        <label class="form-control-label" for="field_dci">DCI</label>
+                        <input type="text" class="form-control" name="dci" id="field_dci"
+                                    [(ngModel)]="medicament.dci" required/>
+                        <div [hidden]="!(editForm.controls.dci?.dirty && editForm.controls.dci?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.dci?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Dosage -->
+                        <label class="form-control-label" for="field_dosage">Dosage</label>
+                        <input type="text" class="form-control" name="dosage" id="field_dosage"
+                                    [(ngModel)]="medicament.dosage" required/>
+                        <div [hidden]="!(editForm.controls.dosage?.dirty && editForm.controls.dosage?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.dosage?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>                    
+                </div>
+
+                <div class="form-row mb-4">
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Code -->
+                        <label class="form-control-label" for="field_formePharmaceutique">Forme Pharmaceutique</label>
+                        <input type="text" class="form-control" name="formePharmaceutique" id="field_formePharmaceutique"
+                                    [(ngModel)]="medicament.formePharmaceutique" required/>
+                        <div [hidden]="!(editForm.controls.formePharmaceutique?.dirty && editForm.controls.formePharmaceutique?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.formePharmaceutique?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Présentation -->
+                        <label class="form-control-label" for="field_presentation">Présentation</label>
+                        <input type="text" class="form-control" name="presentation" id="field_presentation"
+                                    [(ngModel)]="medicament.presentation" required/>
+                        <div [hidden]="!(editForm.controls.presentation?.dirty && editForm.controls.presentation?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.presentation?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Prix Public -->
+                        <label class="form-control-label" for="field_prixPublic">Prix Public</label>
+                        <input type="number" class="form-control" name="prixPublic" id="field_prixPublic"
+                                    [(ngModel)]="medicament.prixPublic" required/>
+                        <div [hidden]="!(editForm.controls.prixPublic?.dirty && editForm.controls.prixPublic?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.prixPublic?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row mb-4">
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- Laboratoire -->
+                        <label class="form-control-label" for="field_laboratoire">Laboratoire</label>
+                        <input type="text" class="form-control" name="laboratoire" id="field_laboratoire"
+                                    [(ngModel)]="medicament.laboratoire" required/>
+                        <div [hidden]="!(editForm.controls.laboratoire?.dirty && editForm.controls.laboratoire?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.laboratoire?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <!-- N° Autorisation -->
+                        <label class="form-control-label" for="field_numAutorisation">N° Autorisation</label>
+                        <input type="text" class="form-control" name="numAutorisation" id="field_numAutorisation"
+                                    [(ngModel)]="medicament.numAutorisation" required/>
+                        <div [hidden]="!(editForm.controls.numAutorisation?.dirty && editForm.controls.numAutorisation?.invalid)">
+                            <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.numAutorisation?.errors?.required">
+                                Ce champ est obligatoire.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <label class="form-control-label" for="field_dateAutorisation">Date Autorisation</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="dateAutorisation" id="field_dateAutorisation" ngbDatepicker  
+                            #dateAutorisationDp="ngbDatepicker" [(ngModel)]="medicament.dateAutorisation" required/> 
+                            <span class="input-group-append">
+                                <button type="button" class="btn btn-secondary" (click)="dateAutorisationDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                            </span>   
+                        </div>
+                        <small id="field_dateAutorisationHelpBlock" class="form-text text-muted mb-4">
+                            Format - jj/mm/aaaa
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

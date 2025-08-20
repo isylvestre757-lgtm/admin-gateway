@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="structure">
+        <h2><span>Structure</span> [<b>{{structure.libelle}}</b>]</h2>
+        <hr>
+        <jhi-alert-error></jhi-alert-error>
+        <dl class="row-md jh-entity-details">
+            <table style="border-bottom :2px dashed rgb(71, 79, 197); width:100%; margin-bottom:20px;">
+            <tr> 
+                <td>
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{structure.code}}</span>
+                </dd>
+                </td>
+                <td>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{structure.libelle}}</span>
+                </dd>
+                </td>
+                <td>
+                <dt><span>Type Structure</span></dt>
+                <dd>
+                    <div *ngIf="structure.type">
+                        <a [routerLink]="['/type-structure', structure.type?.id, 'view']">{{structure.type?.libelle}}</a>
+                    </div>
+                </dd>
+                </td>
+            </tr>
+        </table>
+        <br>
+            </dl>
+
+                <div class="col-md-14">
+                    <div class="card">
+                          
+                          <div class="card-header">
+                            Visualisation du "<strong>Paramétrage Structure</strong>"
+                          </div>
+
+                          <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-12">                     
+                                           
+                                    <div class="form-group">
+                                        <div class="table-responsive" *ngIf="tableValeurs">
+                                            <table class="table table-striped">
+                                                
+                                                <tbody>
+                                                    <td><a>Table Valeur</a></td> 
+                                                    <td><a>Table Type Valeur</a></td>
+                                                <tr *ngFor="let tableValeur of tableValeurs">
+                                                    <td>{{tableValeur.libelle}}</td> 
+                                                    <td>{{tableValeur.tableTypeValeur?.libelle}}</td>                                                   
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                        <!-- <div *ngIf="tableValeurs && tableValeurs.length">
+                                            <div class="row justify-content-center">
+                                                <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+                                            </div>
+                                            <div class="row justify-content-center">
+                                                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+                                            </div>
+                                        </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                </br>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/structure', structure.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

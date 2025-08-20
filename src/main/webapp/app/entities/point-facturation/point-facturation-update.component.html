@@ -1,0 +1,96 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div>
+                <div class="form-group" [hidden]="!pointFacturation.id">
+                    <h2 id="jhi-point-facturation-heading">Modification du Point de Facturation: <b>{{pointFacturation.libelle}}</b></h2>
+                </div>
+                <div class="form-group" [hidden]="pointFacturation.id">
+                    <h2 id="jhi-point-facturation-heading">Ajout d'un nouvel Point de Facturation</h2>
+                </div>
+            </div>
+            <div>
+                <jhi-alert></jhi-alert>
+                <jhi-alert-error></jhi-alert-error>
+
+                <!-- <jhi-alert-error></jhi-alert-error> -->
+                <!-- <div class="form-group" [hidden]="!pointFacturation.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="pointFacturation.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="pointFacturation.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ obligatoire.
+                    </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libelle</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="pointFacturation.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ obligatoire.
+                    </small>
+                    </div>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_prestataire">Prestataire</label>
+                    <select class="form-control" id="field_prestataire" name="prestataire" [(ngModel)]="pointFacturation.prestataire"  required>
+                        <option *ngIf="!editForm.value.prestataire" [ngValue]="null" selected></option>
+                        <option [ngValue]="prestataireOption.id === pointFacturation.prestataire?.id ? pointFacturation.prestataire : prestataireOption" *ngFor="let prestataireOption of prestataires; trackBy: trackPrestataireById">{{prestataireOption.libelle}}</option>
+                    </select>
+                </div>
+                <div [hidden]="!(editForm.controls.prestataire?.dirty && editForm.controls.prestataire?.invalid)">
+                    <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.prestataire?.errors?.required">
+                        Champ obligatoire.
+                    </small>
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_prestataireFaitiere">Prestataire</label>
+                    <div class="ng-autocomplete" required>
+                        <ng-autocomplete  
+                            [data]="infosPrestataires" 
+                            [searchKeyword]="keyword" 
+                            [initialValue]="initialValue"
+                            [minQueryLength]="2" 
+                            (selected)='selectEvent($event)'
+                            (inputChanged)='onChangeSearch($event)'
+                            (inputFocused)='onFocused($event)'
+                            [itemTemplate]="itemTemplate" 
+                            placeHolder="Recherchez un prestataire"
+                            [notFoundTemplate]="notFoundTemplate">
+                            
+                        </ng-autocomplete>
+    
+                        <ng-template #itemTemplate let-item>
+                            <a [innerHTML]="item.libelleStructure"></a>
+                        </ng-template>
+    
+                        <ng-template #notFoundTemplate let-notFound>
+                            <div [innerHTML]="notFound"></div>
+                        </ng-template>
+                    </div>
+                        
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

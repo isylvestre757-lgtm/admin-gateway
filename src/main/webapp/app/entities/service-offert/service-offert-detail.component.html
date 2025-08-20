@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="serviceOffert">
+            <h2><span>Service Offert</span> [<b>{{serviceOffert.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{serviceOffert.code}}</span>
+                </dd>
+                <dt><span>Libelle</span></dt>
+                <dd>
+                    <span>{{serviceOffert.libelle}}</span>
+                </dd>
+                <dt><span>Type Service</span></dt>
+                <dd>
+                    <div *ngIf="serviceOffert.typeService">
+                        <a [routerLink]="['/type-service', serviceOffert.typeService?.id, 'view']">{{serviceOffert.typeService?.libelle}}</a>
+                    </div>
+                </dd>
+                <dd>
+                    <div *ngIf="medicaments">
+                        <dt><span>Liste des Médicaments</span></dt>
+                        <hr>
+                        <ul class="hauteur">
+            
+                            <ng-container *ngFor="let medicament of  medicaments" >
+                                <li>{{medicament.nomCommercial}}</li>
+                            </ng-container>
+                        </ul>
+
+                    </div>
+                    <div *ngIf="prestations">
+                        <dt><span>Liste des Prestations</span></dt>
+                        <hr>
+                        <ul class="hauteur">
+            
+                            <ng-container *ngFor="let prestation of  prestations" >
+                                <li>{{prestation.libelle}}</li>
+                            </ng-container>
+                        </ul>
+
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/service-offert', serviceOffert.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="modal-header">
+    <h2 class="modal-title">Assureurs</h2>
+    <button type="button" class="close" (click)="activeModal.dismiss('closed')">&times;</button>
+</div>
+<div class="modal-body">
+    <!-- <span class="badge badge-pill badge-primary">Nombre d'Assureurs&nbsp;
+        <span class="badge badge-pill badge-light">3</span></span>&nbsp;
+    <span class="badge badge-pill badge-success">Récemment connecté:&nbsp;
+        <span class="badge badge-pill badge-light">1</span></span> &nbsp;
+    <span class="badge badge-pill badge-warning">Jamais connecté:&nbsp;
+        <span class="badge badge-pill badge-light">1</span></span>&nbsp;
+    <span class="badge badge-pill badge-danger">Désactivé:&nbsp;
+        <span class="badge badge-pill badge-light">1</span></span>&nbsp; -->
+
+    <div class="mt-2">&nbsp;</div>
+    Filtrer
+    <div class="input-group mb-3">
+        <input type="text" [(ngModel)]="motCles" class="form-control" placeholder="Nom, Prénom, Code Structure">
+        <div class="input-group-append">
+            <button class="btn btn-outline-secondary" type="button" (click)="recherche()"><span class="fa fa-search"></span></button>
+        </div>
+    </div>   
+    <div class="pad" *ngIf="userTabs">
+        <table class="table table-sm table-responsive">
+            <thead>
+                <tr>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>login</th>
+                    <th>Structure</th>
+                    <th>Date Derniere Connexion</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of userTabs ">
+                    <td>{{user.prenom}}</td>
+                    <td>{{user.nom}}</td>
+                    <td>{{user.login}}</td>
+                    <td>{{user.structure}}</td>
+                    <td>{{user.last_connexion | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                    <td>
+                        <span class="btn btn-danger btn-sm"  *ngIf="!user.actif">Désactiver</span>
+                        <span class="btn btn-success btn-sm"  *ngIf="user.actif">Activer</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary float-left" data-dismiss="modal"
+        (click)="activeModal.dismiss('closed')">Terminer</button>
+</div>

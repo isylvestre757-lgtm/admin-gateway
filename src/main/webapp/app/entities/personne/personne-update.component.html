@@ -1,0 +1,144 @@
+<div class="row justify-content-center">
+    <div class="col-6">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+           
+            <div class="form-group" [hidden]="personne.id">
+                    <h2 id="jhi-personne-heading">Ajouter une nouvelle Personne</h2>
+            </div>
+            <div class="form-group" [hidden]="!personne.id">
+                    <h2 id="jhi-personne-heading">Modifier les informations de la Personne</h2>
+            </div>
+            </br>
+
+            <div class="form-row mb-4">
+                <div class="col">
+                    <!-- Type de pièce -->
+                    <label class="form-control-label" for="field_typepiece">Type de pièce</label>
+                    <select class="form-control" name="sexe" id="field_typepiece" >
+                        <option value="C">CNI</option>
+                        <option value="P">PASSEPORT </option>
+                    </select>
+                </div>
+                <div class="col">
+                    <!-- Numéro de pièce -->
+                    <label class="form-control-label" for="field_numeropiece">Numéro de pièce</label>
+                    <input type="text" class="form-control" name="cin" id="field_cin"
+                                [(ngModel)]="personne.cin" maxlength="14"/>
+                    <div [hidden]="!(editForm.controls.cin?.dirty && editForm.controls.cin?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.cin?.errors?.required">
+                            Ce champ est obligatoire.
+                        </small>
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.cin?.errors?.minlength">
+                            Le NIN doit contenir au moins 13 caractères.
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row mb-4">
+                <div class="col">
+                    <label class="form-control-label" for="field_prenom">Prénom</label>
+                    <input type="text" class="form-control" name="prenom" id="field_prenom"
+                        [(ngModel)]="personne.prenom" required/>
+                    <div [hidden]="!(editForm.controls.prenom?.dirty && editForm.controls.prenom?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.prenom?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="form-control-label" for="field_nom">Nom</label>
+                    <input type="text" class="form-control" name="nom" id="field_nom"
+                        [(ngModel)]="personne.nom" required/>
+                    <div [hidden]="!(editForm.controls.nom?.dirty && editForm.controls.nom?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.nom?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row mb-4">
+                <div class="col">
+                    <label class="form-control-label" for="field_dateNaissance">Date Naissance</label>
+                    <div class="input-group">
+                        <input id="field_dateNaissance" type="text" class="form-control" name="dateNaissance" ngbDatepicker  
+                        #dateNaissanceDp="ngbDatepicker" [(ngModel)]="personne.dateNaissance"/>
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateNaissanceDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>   
+                    </div>
+                    <small id="field_dateNaissanceHelpBlock" class="form-text text-muted mb-4">
+                        Format - jj/mm/aaaa
+                    </small>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label class="form-control-label" for="field_lieuNaissance">Lieu Naissance</label>
+                        <input type="text" class="form-control" name="lieuNaissance" id="field_lieuNaissance"
+                            [(ngModel)]="personne.lieuNaissance" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-row mb-4">
+                <div class="col">
+                    <label class="form-control-label" for="field_telephone">Téléphone</label>
+                    <input type="text" class="form-control" name="telephone" id="field_telephone" required
+                        [(ngModel)]="personne.telephone"  />
+                </div>
+                <div class="col">
+                    <label class="form-control-label" for="field_sexe">Sexe</label>
+                    <select class="form-control" name="sexe" [(ngModel)]="personne.sexe" id="field_sexe" >
+                        <option value="MASCULIN">MASCULIN</option>
+                        <option value="FEMININ">FEMININ </option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row mb-4">
+                <div class="col">
+                    <label class="form-control-label" for="field_matricule">Matricule</label>
+                    <input type="text" class="form-control" name="matricule" id="field_matricule"
+                        [(ngModel)]="personne.matricule" maxlength="10"/>
+                </div>
+                <div class="col">
+                    <label class="form-control-label" for="field_fonction">Fonction</label>
+                    <input type="text" class="form-control" name="fonction" id="field_fonction"
+                        [(ngModel)]="personne.fonction" />
+                </div>
+            </div>
+
+             <!-- Email -->
+            <!-- <label class="form-control-label" for="field_email">Email</label>
+            <input type="text" class="form-control" name="email" id="field_email"
+                [(ngModel)]="personne.email" required pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"/>
+
+            <div [hidden]="!(editForm.controls.email?.dirty && editForm.controls.email?.invalid)">       
+                <small class="form-text text-danger"
+                [hidden]="!editForm.controls.email?.errors?.pattern">
+                    Le format du e-mail est incorrect.
+                </small>
+            </div> -->
+            <br/>
+            <hr/>
+            <!-- Bouton -->
+            <div style="text-align:center;">
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+            
+
+            <table CELLPADDING=10 CELLSPACING=10 style="border :1px dashed rgba(124, 138, 124, 0.616); width:80%; margin-bottom:20px;"  >
+            </table>
+
+            
+        </form>
+    </div>
+</div>
+
+

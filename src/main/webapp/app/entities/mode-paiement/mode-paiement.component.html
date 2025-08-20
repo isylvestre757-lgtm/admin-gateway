@@ -1,0 +1,72 @@
+<div>
+    <h2 id="page-heading">
+        <span>Mode de Paiement</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-mode-paiement" [routerLink]="['/mode-paiement/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter un nouveau Mode de Paiement
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="modePaiements">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th hidden jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="name"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="parametres"><span>Paramètres</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="partenaire.id"><span>Partenaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let modePaiement of modePaiements ;trackBy: trackId">
+                <td hidden><a [routerLink]="['/mode-paiement', modePaiement.id, 'view' ]">{{modePaiement.id}}</a></td>
+                <td>{{modePaiement.code}}</td>
+                <td>{{modePaiement.name}}</td>
+                <td>{{modePaiement.parametres}}</td>
+                <td>
+                    <div *ngIf="modePaiement.partenaire">
+                        <a [routerLink]="['../partenaire-ctm', modePaiement.partenaire?.id, 'view' ]" >{{modePaiement.partenaire?.name}}</a>
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/mode-paiement', modePaiement.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/mode-paiement', modePaiement.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'mode-paiement/'+ modePaiement.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="modePaiements && modePaiements.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="queryCount" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

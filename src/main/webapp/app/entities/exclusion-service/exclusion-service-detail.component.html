@@ -1,0 +1,41 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="exclusionService">
+            <h2><span>Exclusion Service</span> {{exclusionService.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Service Offert</span></dt>
+                <dd>
+                    <div *ngIf="exclusionService.serviceOffert">
+                        <a [routerLink]="['/service-offert', exclusionService.serviceOffert?.id, 'view']">{{exclusionService.serviceOffert?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Type Assureur</span></dt>
+                <dd>
+                    <div *ngIf="exclusionService.typeAssureur">
+                        <a [routerLink]="['/type-structure', exclusionService.typeAssureur?.id, 'view']">{{exclusionService.typeAssureur?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Gestionnaire</span></dt>
+                <dd>
+                    <div *ngIf="exclusionService.gestionnaire">
+                        <a [routerLink]="['/structure', exclusionService.gestionnaire?.id, 'view']">{{exclusionService.gestionnaire?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/exclusion-service', exclusionService.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <!-- <h2 id="jhi-parametrage-structure-heading">Create or edit a Parametrage Structure</h2> -->
+            <div class="form-group" [hidden]="parametrageStructure.id">
+                <h2 id="jhi-parametrage-structure-heading">Ajouter un Parametrage Structure</h2>
+            </div>
+            <div class="form-group" [hidden]="!parametrageStructure.id">
+                <h2 id="jhi-parametrage-structure-heading">Modifier ce Parametrage Structure: {{parametrageStructure.valeur}}</h2>
+            </div> 
+
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!parametrageStructure.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="parametrageStructure.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_valeur">Valeur</label>
+                    <input type="text" class="form-control" name="valeur" id="field_valeur"
+                        [(ngModel)]="parametrageStructure.valeur" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tableValeur">Table Valeur</label>
+                    <select class="form-control" id="field_tableValeur" name="tableValeur" [(ngModel)]="parametrageStructure.tableValeur" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="tableValeurOption.id === parametrageStructure.tableValeur?.id ? parametrageStructure.tableValeur : tableValeurOption" *ngFor="let tableValeurOption of tablevaleurs; trackBy: trackTableValeurById">{{tableValeurOption.libelle}}</option>
+                    </select>
+                </div>
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_structure">Structure</label>
+                    <select class="form-control" id="field_structure" name="structure" [(ngModel)]="parametrageStructure.structure" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="structureOption.id === parametrageStructure.structure?.id ? parametrageStructure.structure : structureOption" *ngFor="let structureOption of structures; trackBy: trackStructureById">{{structureOption.id}}</option>
+                    </select>
+                </div> -->
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

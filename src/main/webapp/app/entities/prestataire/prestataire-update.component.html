@@ -1,0 +1,408 @@
+<div class="animated fadeIn">
+
+    <form class="form-horizontal" name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+        <div>
+
+            <div class="form-group" [hidden]="!prestataire.id">
+                <h2 id="jhi-prestataire-heading">Modification du Prestataire: <b>{{prestataire.libelle}}</b></h2>
+            </div>
+            <div class="form-group" [hidden]="prestataire.id">
+                <h2 id="jhi-prestataire-heading">Ajout d'un nouvel Prestataire</h2>
+            </div>
+        </div>
+        <jhi-alert></jhi-alert>
+        <jhi-alert-error></jhi-alert-error>
+
+        <!--/.row-->
+        <div class="row">
+
+            <div class="col-md-4 col-lg-4 col-sm-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <strong>Informations</strong> Structure
+                    </div>
+
+
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+
+                                <div>
+                                    <!-- <div class="form-group" [hidden]="!prestataire.id">
+                                    <label for="id">ID</label>
+                                    <input type="text" class="form-control" id="id" name="id"
+                                        [(ngModel)]="prestataire.id" readonly />
+                                </div> -->
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_code">Code</label>
+                                        <input type="text" class="form-control" name="code" id="field_code"
+                                            [(ngModel)]="prestataire.structure.code" required />
+                                        <div
+                                            [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                                            <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.code?.errors?.required">
+                                                Champ obligatoire.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_libelle">Libelle</label>
+                                        <input type="text" class="form-control" name="libelle" id="field_libelle"
+                                            [(ngModel)]="prestataire.structure.libelle" required />
+                                        <div
+                                            [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                                            <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.libelle?.errors?.required">
+                                                Champ obligatoire.
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_adresse">Adresse</label>
+                                        <input type="text" class="form-control" name="adresse" id="field_adresse"
+                                            [(ngModel)]="prestataire.structure.adresse"  />
+                                        <div
+                                            [hidden]="!(editForm.controls.adresse?.dirty && editForm.controls.adresse?.invalid)">
+                                            <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.adresse?.errors?.required">
+                                                Champ obligatoire.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_email">Email</label>
+                                        <input type="email" class="form-control" name="email" #emailInput="ngModel"
+                                            [(ngModel)]="prestataire.structure.email" minlength="5"  maxlength="254"
+                                            email>
+
+                                        <div *ngIf="emailInput.dirty && emailInput.invalid">
+                                            <small class="form-text text-danger" *ngIf="emailInput.errors.required">
+                                                Ce champ est obligatoire.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="emailInput.errors.maxlength">
+                                                Ce champ ne peut pas dépasser 100 caractères.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="emailInput.errors.minlength">
+                                                Ce champ doit comporter au moins 5 caractères.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="emailInput.errors.email">
+                                                Votre email est invalide.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_telephone">Telephone</label>
+                                        <input type="text" class="form-control" name="telephone" id="field_telephone"
+                                            [(ngModel)]="prestataire.structure.telephone"  />
+                                        <div
+                                            [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                                            <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.telephone?.errors?.required">
+                                                Champ obligatoire.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_fax">Fax</label>
+                                        <input type="text" class="form-control" name="fax" id="field_fax"
+                                            [(ngModel)]="prestataire.structure.fax" />
+                                    </div>
+                                    <div *ngIf="!prestataire.id">
+                                        <div class="form-group" >
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_categorie">Categorie</label>
+                                                <div *ngIf="prestataire.categorie">
+                                                    <input type="text" class="form-control" name="categorie" id="field_categorie"
+                                                    [(ngModel)]="prestataire.categorie.libelle" readonly/>
+                                                </div>
+                                               
+                                                <!-- <select class="form-control" id="field_categorie" name="categorie"
+                                                    [(ngModel)]="prestataire.categorie"
+                                                    (change)="loadTypeStructureByCategore(prestataire.categorie.id)" required>
+                                                    <option *ngIf="!editForm.value.categorie" [ngValue]="null" selected>
+                                                    </option>
+                                                    <option
+                                                        [ngValue]="categorieOption.id === prestataire.categorie?.id ? prestataire.categorie : categorieOption"
+                                                        *ngFor="let categorieOption of categories">
+                                                        {{categorieOption.libelle}}</option>
+                                                </select> -->
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_typeStructure">Type
+                                                    Structure</label>
+                                                <select class="form-control" id="field_typeStructure" name="typeStructure"
+                                                    [(ngModel)]="prestataire.structure.type" required>
+                                                    <option *ngIf="!editForm.value.typeStructure" [ngValue]="null" selected>
+                                                    </option>
+                                                    <option
+                                                        [ngValue]="typeStructureOption.id === prestataire.structure.type?.id ? prestataire.structure.type : typeStructureOption"
+                                                        *ngFor="let typeStructureOption of typeStructures">
+                                                        {{typeStructureOption.libelle}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-sm-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <strong>Informations</strong> Localisation
+                    </div>
+
+
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+
+                                <div>
+
+                                    <!-- <div class="form-group">
+                                          <label class="form-control-label" for="field_champIntervention">Champs intervention</label>
+                                          <select class="form-control" id="field_champIntervention" name="champIntervention" [(ngModel)]="prestataire.champIntervention" required  >
+                                              <option [ngValue]="champInterventionOption.id === prestataire.champIntervention?.id ? prestataire.champIntervention : champInterventionOption" *ngFor="let champInterventionOption of champInterventions">{{champInterventionOption.libelle}}</option> 
+                                          </select>
+                                      </div> -->
+
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_region">Région</label>
+                                        <select class="form-control" id="field_region" name="region"
+                                            [(ngModel)]="prestataire.structure.region" required
+                                            (change)="getDepartementByRegion(prestataire.structure.region.id)">
+                                            <option
+                                                [ngValue]="regionOption.id === prestataire.structure.region?.id ? prestataire.structure.region : regionOption"
+                                                *ngFor="let regionOption of regions">
+                                                {{regionOption.libelle}}</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_departement">Département</label>
+                                        <select class="form-control" id="field_departement" name="departement"
+                                            [(ngModel)]="prestataire.structure.departement" 
+                                            (change)="getCommunesByDepartement(prestataire.structure.departement.id)">
+                                            <option
+                                                [ngValue]="departementOption.id === prestataire.structure.departement?.id ? prestataire.structure.departement : departementOption"
+                                                *ngFor="let departementOption of departements;">
+                                                {{departementOption.libelle}}</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_commune">Commune</label>
+                                        <select class="form-control" id="field_commune" name="commune"
+                                            [(ngModel)]="prestataire.structure.commune" >
+                                            <option
+                                                [ngValue]="communeOption.id === prestataire.structure.commune?.id ? prestataire.structure.commune : communeOption"
+                                                *ngFor="let communeOption of communes">
+                                                {{communeOption.libelle}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_latitude">Latitude</label>
+                                        <input type="number" class="form-control" name="latitude" id="field_latitude"
+                                            [(ngModel)]="prestataire.structure.latitude" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_longitude">Longitude</label>
+                                        <input type="number" class="form-control" name="longitude" id="field_longitude"
+                                            [(ngModel)]="prestataire.structure.longitude" />
+                                    </div>
+                                    <!-- <div class="form-group">
+                                        <label class="form-control-label" for="field_precision">Precision</label>
+                                        <input type="number" class="form-control" name="precision" id="field_precision"
+                                            [(ngModel)]="prestataire.precision" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_altitude">Altitude</label>
+                                        <input type="number" class="form-control" name="altitude" id="field_altitude"
+                                            [(ngModel)]="prestataire.altitude" />
+                                    </div> -->
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-4 col-sm-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <strong>Informations</strong> Prestataire
+                    </div>
+
+
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_modePrestataire">Mode
+                                            Prestataire</label>
+                                        <select class="form-control" id="field_modePrestataire" name="modePrestataire"
+                                            [(ngModel)]="prestataire.modePrestataire" required>
+                                            <option *ngIf="!editForm.value.modePrestataire" [ngValue]="null" selected>
+                                            </option>
+                                            <option
+                                                [ngValue]="tableValeurOption.id === prestataire.modePrestataire?.id ? prestataire.modePrestataire : tableValeurOption"
+                                                *ngFor="let tableValeurOption of tablevaleurs">
+                                                {{tableValeurOption.libelle}}</option>
+                                        </select>
+                                    </div>
+                                      <div
+                                        [hidden]="!(editForm.controls.modePrestataire?.dirty && editForm.controls.modePrestataire?.invalid)">
+                                        <small class="form-text text-danger"
+                                            [hidden]="!editForm.controls.modePrestataire?.errors?.required">
+                                            Ce champ est obligatoire.
+                                        </small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_typePrestataire">Type
+                                            Prestataire</label>
+                                        <select class="form-control" id="field_typePrestataire" name="typePrestataire"
+                                            [(ngModel)]="prestataire.typePrestataire" required>
+                                            <option *ngIf="!editForm.value.typePrestataire" [ngValue]="null" selected>
+                                            </option>
+                                            <option
+                                                [ngValue]="typePrestataireOption.id === prestataire.typePrestataire?.id ? prestataire.typePrestataire : typePrestataireOption"
+                                                *ngFor="let typePrestataireOption of typeprestataires">
+                                                {{typePrestataireOption.libelle}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_pyramideSanitaire">Pyramide
+                                            Sanitaire</label>
+                                        <select class="form-control" id="field_pyramideSanitaire"
+                                            name="pyramideSanitaire" [(ngModel)]="prestataire.pyramideSanitaire"
+                                            required>
+                                            <option *ngIf="!editForm.value.pyramideSanitaire" [ngValue]="null" selected>
+                                            </option>
+                                            <option
+                                                [ngValue]="pyramideSanitaireOption.id === prestataire.pyramideSanitaire?.id ? prestataire.pyramideSanitaire : pyramideSanitaireOption"
+                                                *ngFor="let pyramideSanitaireOption of pyramidesanitaires">
+                                                {{pyramideSanitaireOption.libelle}}</option>
+                                        </select>
+                                    </div>
+                                    <div
+                                        [hidden]="!(editForm.controls.pyramideSanitaire?.dirty && editForm.controls.pyramideSanitaire?.invalid)">
+                                        <small class="form-text text-danger"
+                                            [hidden]="!editForm.controls.pyramideSanitaire?.errors?.required">
+                                            Ce champ est obligatoire.
+                                        </small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_prestataireFaitiere">Prestataire lié</label>
+                                        <!-- <input type="text" class="form-control" name="prestataireFaitiere" id="field_prestataireFaitiere"
+                                            [(ngModel)]="prestataire.prestataireFaitiere" /> -->
+                                            <div class="ng-autocomplete">
+                                                <ng-autocomplete  
+                                                    [data]="prestataires" 
+                                                    [searchKeyword]="keyword" 
+                                                    [initialValue]="initialValue"
+                                                    (selected)='selectEvent($event)'
+                                                    (inputChanged)='onChangeSearch($event)'
+                                                    (inputFocused)='onFocused($event)'
+                                                    [itemTemplate]="itemTemplate" 
+                                                    placeHolder="Recherchez un prestataire"
+                                                    [notFoundTemplate]="notFoundTemplate">
+                                                </ng-autocomplete>
+                            
+                                                <ng-template #itemTemplate let-item>
+                                                    <a [innerHTML]="item.libelle"></a>
+                                                </ng-template>
+                            
+                                                <ng-template #notFoundTemplate let-notFound>
+                                                    <div [innerHTML]="notFound"></div>
+                                                </ng-template>
+                                            </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_contactNom">Contact Nom</label>
+                                        <input type="text" class="form-control" name="contactNom" id="field_contactNom"
+                                            [(ngModel)]="prestataire.structure.contactNom" />
+                                    </div>
+                                    <!-- <div class="form-group">
+                                        <label class="form-control-label" for="field_contactEmail">Contact Email</label>
+                                        <input type="text" class="form-control" name="contactEmail"
+                                            id="field_contactEmail" [(ngModel)]="prestataire.contactEmail" />
+                                    </div> -->
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_email">Contact Email</label>
+                                        <input type="email" class="form-control" name="contactemail" #contactemailInput="ngModel"
+                                            [(ngModel)]="prestataire.structure.contactEmail" minlength="5" maxlength="254"
+                                            email>
+
+                                        <div *ngIf="contactemailInput.dirty && contactemailInput.invalid">
+                                            <small class="form-text text-danger" *ngIf="contactemailInput.errors.required">
+                                                Ce champ est obligatoire.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="contactemailInput.errors.maxlength">
+                                                Ce champ ne peut pas dépasser 100 caractères.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="contactemailInput.errors.minlength">
+                                                Ce champ doit comporter au moins 5 caractères.
+                                            </small>
+
+                                            <small class="form-text text-danger" *ngIf="contactemailInput.errors.email">
+                                                Votre email est invalide.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_sigle">Sigle</label>
+                                        <input type="text" class="form-control" name="sigle" id="field_sigle"
+                                            [(ngModel)]="prestataire.structure.sigle" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_horaire">Horaire</label>
+                                        <input type="text" class="form-control" name="horaire" id="field_horaire"
+                                            [(ngModel)]="prestataire.structure.horaire" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_siteWeb">Site Web</label>
+                                        <input type="text" class="form-control" name="sitWeb" id="field_siteWeb"
+                                            [(ngModel)]="prestataire.structure.siteWeb" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                
+            </div>
+        </div>
+        <div class="card-footer outer">
+            <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+                <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+            </button>
+            <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving"
+                class="btn btn-primary">
+                <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,79 @@
+<div>
+    <h2 id="page-heading">
+        <span>Spécialités</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-specialite" [routerLink]="['/specialite/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Ajout Spécialité
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="specialites">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="input-group" id="adv-search">
+                    <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="code, libellé" />
+                    <div class="input-group-btn">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateCreation"><span>Date Creation</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let specialite of specialites ;trackBy: trackId">
+                <td>{{specialite.code}}</td>
+                <td>{{specialite.libelle}}</td>
+                <td>{{specialite.etat}}</td>
+                <td>{{specialite.dateCreation | date:'medium'}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/specialite', specialite.id, 'view' ]"
+                                class="btn btn-outline-info btn-sm"
+                                title="Détails">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/specialite', specialite.id, 'edit']"
+                                class="btn btn-outline-primary btn-sm"
+                                title="Modifier">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'specialite/'+ specialite.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-outline-danger btn-sm"
+                                title="Supprimer">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="specialites && specialites.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

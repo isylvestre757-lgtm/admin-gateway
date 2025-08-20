@@ -1,0 +1,71 @@
+<div>
+    <h2 id="page-heading">
+        <span>Service Offerts</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-service-offert" [routerLink]="['/service-offert/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter un nouveau Service Offert
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="serviceOfferts">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="typeService.id"><span>Type Service</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let serviceOffert of serviceOfferts ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/service-offert', serviceOffert.id, 'view' ]">{{serviceOffert.id}}</a></td> -->
+                <td>
+                    <div *ngIf="serviceOffert.typeService">
+                        <a [routerLink]="['../type-service', serviceOffert.typeService?.id, 'view' ]" >{{serviceOffert.typeService?.libelle}}</a>
+                    </div>
+                </td>
+                <td>{{serviceOffert.code}}</td>
+                <td>{{serviceOffert.libelle}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/service-offert', serviceOffert.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/service-offert', serviceOffert.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <!-- <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'service-offert/'+ serviceOffert.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button> -->
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="serviceOfferts && serviceOfferts.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

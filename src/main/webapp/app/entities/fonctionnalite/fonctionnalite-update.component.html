@@ -1,0 +1,111 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="fonctionnalite.id">
+                    <h2 id="jhi-fonctionnalite-heading">Ajouter une nouvelle Fonctionnalité</h2>
+            </div>
+            <div class="form-group" [hidden]="!fonctionnalite.id">
+                    <h2 id="jhi-fonctionnalite-heading">Modifier cette Fonctionnalité: <b>{{fonctionnalite.libelle}}</b></h2>
+            </div>   
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="fonctionnalite.id">
+                    <label class="form-control-label" for="field_appli">Application</label>
+                    <select class="form-control" id="field_appli" name="appli" [(ngModel)]="appli" required (change)="getModuleAppli(appli !== null ? appli.id : null)">
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="appliOption.id === appli?.id ? appli : appliOption" *ngFor="let appliOption of applis; trackBy: trackAppliById">{{appliOption.name}}</option>
+                    </select>
+                    <div [hidden]="!(editForm.controls.appli?.dirty && editForm.controls.appli?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.appli?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group" [hidden]="fonctionnalite.id">
+                    <label class="form-control-label" for="field_module">Module</label>
+                    <select class="form-control" id="field_module" name="module" [(ngModel)]="fonctionnalite.module" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="moduleOption.id === fonctionnalite.module?.id ? fonctionnalite.module : moduleOption" *ngFor="let moduleOption of modulesAppli; trackBy: trackModuleById">{{moduleOption.libelle}}</option>
+                    </select>
+                    <div [hidden]="!(editForm.controls.module?.dirty && editForm.controls.module?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.module?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group" *ngIf="fonctionnalite.id">
+                    <label for="id">Application</label>
+                    <input type="text" class="form-control" id="appli" name="appli"
+                        [(ngModel)]="fonctionnalite.module.appli.name" readonly />
+                </div>
+                <div class="form-group" *ngIf="fonctionnalite.id">
+                    <label for="id">Module</label>
+                    <input type="text" class="form-control" id="module" name="module"
+                        [(ngModel)]="fonctionnalite.module.libelle" readonly />
+                </div>
+                <!-- <div class="form-group" [hidden]="!fonctionnalite.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="fonctionnalite.id" readonly />
+                </div> -->
+                <div class="form-group"> 
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" pattern="[a-zA-Z-_'é]*" id="field_code" minlength="4" maxlength="250" style="text-transform:uppercase"
+                    placeholder="ex: MUT01" [(ngModel)]="fonctionnalite.code" required />
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="fonctionnalite.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_ordre">Ordre</label>
+                    <input type="number" class="form-control" name="ordre" id="field_ordre"
+                        [(ngModel)]="fonctionnalite.ordre" required/>
+                    <div [hidden]="!(editForm.controls.ordre?.dirty && editForm.controls.ordre?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.ordre?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_description">Description</label>
+                    <!-- ChangetozoneArea -->
+                    <textarea type="text" class="form-control" name="description" id="field_description"
+                        [(ngModel)]="fonctionnalite.description"></textarea>
+                    <!-- <input type="text" class="form-control" name="description" id="field_description"
+                        [(ngModel)]="fonctionnalite.description" />  -->
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_routerLink">Chemin d'accès</label>
+                    <input type="text" class="form-control" name="routerLink" id="field_routerLink"
+                        [(ngModel)]="fonctionnalite.routerLink" />
+                </div>
+                
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

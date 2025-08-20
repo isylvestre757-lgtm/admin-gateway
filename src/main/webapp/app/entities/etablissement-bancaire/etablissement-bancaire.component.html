@@ -1,0 +1,66 @@
+<div>
+    <h2 id="page-heading">
+        <span>Etablissements Bancaires</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-etablissement-bancaire" [routerLink]="['/etablissement-bancaire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter un nouvel Etablissement Bancaire
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="etablissementBancaires">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="sigle"><span>Sigle</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="adresse"><span>Adresse</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="telephone"><span>Téléphone</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="region.id"><span>Region</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="departement.id"><span>Departement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="commune.id"><span>Commune</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let etablissementBancaire of etablissementBancaires ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/etablissement-bancaire', etablissementBancaire.id, 'view' ]">{{etablissementBancaire.id}}</a></td> -->
+                <td>{{etablissementBancaire.sigle}}</td>
+                <td>{{etablissementBancaire.libelle}}</td>
+                <td>{{etablissementBancaire.adresse}}</td>
+                <td>{{etablissementBancaire.telephone}}</td>
+                <!-- <td>{{etablissementBancaire.region}}</td>
+                <td>{{etablissementBancaire.departement}}</td>
+                <td>{{etablissementBancaire.commune}}</td> -->
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/etablissement-bancaire', etablissementBancaire.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/etablissement-bancaire', etablissementBancaire.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'etablissement-bancaire/'+ etablissementBancaire.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

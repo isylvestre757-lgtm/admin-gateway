@@ -1,0 +1,166 @@
+
+<div class="animated fadeIn">         
+    <form class="form-horizontal"  name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+        <div>
+            <div class="form-group" [hidden]="!localite.id">
+                <h2 id="jhi-localite-heading">Modifier cette localité: <b>{{localite.libelle}}</b></h2>
+            </div>
+            <div class="form-group" [hidden]="localite.id">
+                <h2 id="jhi-localite-heading">Ajouter une nouvelle localité</h2>
+            </div>
+        </div>    
+        <!--/.row-->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Informations</strong> Localité
+                    </div>
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+                                <jhi-alert-error></jhi-alert-error>
+                                <!-- <div class="form-group" [hidden]="!localite.id">
+                                    <label for="id">ID</label>
+                                    <input type="text" class="form-control" id="id" name="id"
+                                        [(ngModel)]="localite.id" readonly />
+                                </div> -->
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_code">Code</label>
+                                    <input type="text" class="form-control" name="code" id="field_code"
+                                        [(ngModel)]="localite.code" required/>
+                                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                                        <small class="form-text text-danger"
+                                        [hidden]="!editForm.controls.code?.errors?.required">
+                                        Champ obligatoire
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                                        [(ngModel)]="localite.libelle" required/>
+                                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                                        <small class="form-text text-danger"
+                                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                                        Champ obligatoire
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_type">Type</label>
+                                    <select class="form-control" id="field_type" name="type" [(ngModel)]="localite.type" (change)="getLocaliteRattachement(localite.type)"  required>
+                                        <option [ngValue]="null"></option>
+                                        <option [ngValue]="typeLocaliteOption.id === localite.type?.id ? localite.type : typeLocaliteOption" *ngFor="let typeLocaliteOption of typeLocalites; trackBy: trackTypeLocaliteById">{{typeLocaliteOption.libelle}}</option>
+                                    </select>
+
+                                    <div [hidden]="!(editForm.controls.type?.dirty && editForm.controls.type?.invalid)">
+                                        <small class="form-text text-danger"
+                                        [hidden]="!editForm.controls.type?.errors?.required">
+                                        Champ obligatoire
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_localiteRattachement">Localité Rattachement</label>
+                                    <select class="form-control" id="field_localiteRattachement" name="localiteRattachement" [(ngModel)]="localite.localiteRattachement" required>
+                                        <option [ngValue]="null"></option>
+                                        <option [ngValue]="rattachementOption.id === localite.localiteRattachement?.id ? localite.localiteRattachement : rattachementOption" *ngFor="let rattachementOption of localiteRattachements">{{rattachementOption.libelle}}</option>
+                                    </select>
+
+                                    <div [hidden]="!(editForm.controls.localiteRattachement?.dirty && editForm.controls.localiteRattachement?.invalid)">
+                                        <small class="form-text text-danger"
+                                        [hidden]="!editForm.controls.localiteRattachement?.errors?.required">
+                                        Champ obligatoire
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_pays">Pays</label>
+                                    <select class="form-control" id="field_pays" name="pays" [(ngModel)]="localite.pays" required>
+                                        <option [ngValue]="null"></option>
+                                        <option [ngValue]="paysOption.id === localite.pays?.id ? localite.pays : paysOption" *ngFor="let paysOption of pays; ">{{paysOption.libelle}}</option>
+                                    </select>
+
+                                    <div [hidden]="!(editForm.controls.pays?.dirty && editForm.controls.pays?.invalid)">
+                                        <small class="form-text text-danger"
+                                        [hidden]="!editForm.controls.pays?.errors?.required">
+                                        Champ obligatoire
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Informations</strong> Localité
+                    </div>
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_version">Version</label>
+                                    <input type="number" class="form-control" name="version" id="field_version"
+                                        [(ngModel)]="localite.version" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_ordre">Ordre</label>
+                                    <input type="number" class="form-control" name="ordre" id="field_ordre"
+                                        [(ngModel)]="localite.ordre" />
+                                </div>
+                                <div class="form-group">
+                                    <div class="custom-control custom-switch">
+                                        <label class="custom-control-label" for="field_estParDefaut">Est Par Défaut</label>
+                                        <input type="checkbox" class="custom-control-input" name="estParDefaut" id="field_estParDefaut"
+                                        [(ngModel)]="localite.estParDefaut" />
+                                    </div>
+                                </div>  
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_niveau">Niveau</label>
+                                    <input type="number" class="form-control" name="niveau" id="field_niveau"
+                                        [(ngModel)]="localite.niveau" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_insertDate">Date insertion</label>
+                                    <div class="input-group">
+                                        <input id="field_insertDate" type="text" class="form-control" name="insertDate" ngbDatepicker  #insertDateDp="ngbDatepicker" [(ngModel)]="localite.insertDate"
+                                        disabled/>
+                                        <span class="input-group-append">
+                                            <button type="button" class="btn btn-secondary" (click)="insertDateDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label" for="field_updateDate">Date Modification</label>
+                                    <div class="input-group">
+                                        <input id="field_updateDate" type="text" class="form-control" name="updateDate" ngbDatepicker  #updateDateDp="ngbDatepicker" [(ngModel)]="localite.updateDate"
+                                        disabled/>
+                                        <span class="input-group-append">
+                                            <button type="button" class="btn btn-secondary" (click)="updateDateDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+        <br/><br/>
+        <hr/>
+        <br/>
+        <div class="card-footer outer">
+            <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+            </button>
+            <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+            </button>
+        </div>
+    </form> 
+</div>        
+ 

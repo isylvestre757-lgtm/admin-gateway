@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="roleTypeStructure">
+            <h2><span>Role Type Structure</span> {{roleTypeStructure.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Role</span></dt>
+                <dd>
+                    <div *ngIf="roleTypeStructure.role">
+                        <a [routerLink]="['/role', roleTypeStructure.role?.id, 'view']">{{roleTypeStructure.role?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Type Structure</span></dt>
+                <dd>
+                    <div *ngIf="roleTypeStructure.typeStructure">
+                        <a [routerLink]="['/type-structure', roleTypeStructure.typeStructure?.id, 'view']">{{roleTypeStructure.typeStructure?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/role-type-structure', roleTypeStructure.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

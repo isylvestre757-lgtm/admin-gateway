@@ -1,0 +1,84 @@
+{
+    "name": "Localite",
+    "fields": [
+        {
+            "fieldName": "code",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "libelle",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "niveau",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "insertDate",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "updateDate",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "insertUserId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "updateUserId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "version",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "ordre",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "estParDefaut",
+            "fieldType": "Boolean"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "localiteRattachement",
+            "otherEntityName": "localite",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "localite"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "pays",
+            "otherEntityName": "localite",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "localite"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "type",
+            "otherEntityName": "typeLocalite",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "localite"
+        }
+    ],
+    "changelogDate": "20190412174157",
+    "entityTableName": "localite",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

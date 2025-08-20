@@ -1,0 +1,58 @@
+<div>
+    <h2 id="page-heading">
+        <span>Spécialités [{{prestataire.structure.libelle}}]</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-specialite-prestataire" [routerLink]="['/specialite-prestataire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Create new Specialite Prestataire
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="specialites">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="input-group" id="adv-search">
+                    <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="code, libellé" />
+                    <div class="input-group-btn">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th></th>
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let specialite of specialites ;trackBy: trackId">
+                <td>
+                    <input
+                      type="checkbox"
+                      [(ngModel)]="specialite.isChecked"
+                      (change)="add($event, specialite)"
+                    />
+                </td>
+                <td>{{specialite.code}}</td>
+                <td>{{specialite.libelle}}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="specialites && specialites.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

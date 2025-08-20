@@ -1,0 +1,47 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <!-- <h2 id="jhi-table-valeur-heading">Create or edit a Table Valeur</h2> -->
+            <div class="form-group" [hidden]="tableValeur.id">
+                <h2 id="jhi-table-valeur-heading">Ajouter une table de valeur</h2>
+            </div>
+            <div class="form-group" [hidden]="!tableValeur.id">
+                <h2 id="jhi-table-valeur-heading">Modifier cette table de valeur:[ {{tableValeur.libelle}} ]</h2>
+            </div>   
+            <div>
+                <jhi-alert></jhi-alert>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="tableValeur.code" required />
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libelle</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="tableValeur.libelle" required />
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tableTypeValeur">Table Type Valeur</label>
+                    <select class="form-control" id="field_tableTypeValeur" name="tableTypeValeur" [(ngModel)]="tableValeur.tableTypeValeur" required >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="tableTypeValeurOption.id === tableValeur.tableTypeValeur?.id ? tableValeur.tableTypeValeur : tableTypeValeurOption"
+                         *ngFor="let tableTypeValeurOption of tableTypeValeurs; trackBy: trackTableTypeValeurById">{{tableTypeValeurOption.libelle}}</option>
+                    </select> 
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

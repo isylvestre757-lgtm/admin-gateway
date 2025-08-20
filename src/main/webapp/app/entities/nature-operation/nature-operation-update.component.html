@@ -1,0 +1,151 @@
+<div class="row justify-content-center">
+    <div class="col-10">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <!-- <h2 id="jhi-nature-operation-heading">Create or edit a Nature Operation</h2> -->
+            <div>
+                <div class="form-group" [hidden]="!natureOperation.id">
+                    <h2 id="jhi-nature-operation-heading">Modification de la nature d'opération: <b>{{natureOperation.libelle}}</b></h2>
+                </div>
+                <div class="form-group" [hidden]="natureOperation.id">
+                    <h2 id="jhi-nature-operation-heading">Ajout d'une nature d'opération</h2>
+                </div>
+            </div>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- Begin Row -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card"> 
+                            <div class="card-header">
+                                <strong>Informations</strong> Nature Opération
+                            </div>
+                            <br/>
+                            <div class="card-block">
+                                <div class="row justify-content-center">
+                                    <div class="col-10">
+                                        <div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_typePlanComptable">Type Plan Comptable</label>
+                                                <select class="form-control" id="field_typePlanComptable" name="typePlanComptable" [(ngModel)]="natureOperation.typePlanComptable" (change) = "getCompteIfFeuilleByTPC(natureOperation.typePlanComptable.id)" required>
+                                                    <option [ngValue]="null"></option>
+                                                    <option [ngValue]="typePlanComptableOption.id === natureOperation.typePlanComptable?.id ? natureOperation.typePlanComptable : typePlanComptableOption" *ngFor="let typePlanComptableOption of typeplancomptables; trackBy: trackTypePlanComptableById">{{typePlanComptableOption.code}} - {{typePlanComptableOption.libelle}}</option>
+                                                </select>
+                                                <div [hidden]="!(editForm.controls.typePlanComptable?.dirty && editForm.controls.typePlanComptable?.invalid)">
+                                                    <small class="form-text text-danger"
+                                                    [hidden]="!editForm.controls.typePlanComptable?.errors?.required">
+                                                    Ce champ est obligatoire.
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_comptePrincipal">Compte Principal</label>
+                                                <select class="form-control" id="field_comptePrincipal" name="comptePrincipal" [(ngModel)]="natureOperation.comptePrincipal" required>
+                                                    <option [ngValue]="null"></option>
+                                                    <option [ngValue]="compteOption.id === natureOperation.comptePrincipal?.id ? natureOperation.comptePrincipal : compteOption" *ngFor="let compteOption of comptesPlans; trackBy: trackCompteById">{{compteOption.numero}} - {{compteOption.libelle}}</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_compteSecondaire">Compte Secondaire</label>
+                                                <select class="form-control" id="field_compteSecondaire" name="compteSecondaire" [(ngModel)]="natureOperation.compteSecondaire" >
+                                                    <option [ngValue]="null"></option>
+                                                    <option [ngValue]="compteOption.id === natureOperation.compteSecondaire?.id ? natureOperation.compteSecondaire : compteOption" *ngFor="let compteOption of comptesPlans; trackBy: trackCompteById">{{compteOption.numero}} - {{compteOption.libelle}}</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_categorieOperation">Catégorie Opération</label>
+                                                <select class="form-control" id="field_categorieOperation" name="categorieOperation" [(ngModel)]="natureOperation.categorieOperation" required>
+                                                    <option [ngValue]="null"></option>
+                                                    <option [ngValue]="categorieOperationOption.id === natureOperation.categorieOperation?.id ? natureOperation.categorieOperation : categorieOperationOption" *ngFor="let categorieOperationOption of categorieoperations; trackBy: trackCategorieOperationById">{{categorieOperationOption.libelle}}</option>
+                                                </select>
+                                                <div [hidden]="!(editForm.controls.categorieOperation?.dirty && editForm.controls.categorieOperation?.invalid)">
+                                                    <small class="form-text text-danger"
+                                                    [hidden]="!editForm.controls.categorieOperation?.errors?.required">
+                                                    Ce champ est obligatoire.
+                                                    </small>
+                                                </div>
+                                            </div>   
+                                        </div>                                       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Informations</strong> Complémentaires
+                            </div>
+                            <br/> 
+                            <div class="card-block">
+                                <div class="row justify-content-center">
+                                    <div class="col-10">
+                                        <div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_code">Code</label>
+                                                <input type="text" class="form-control" name="code" id="field_code"
+                                                    [(ngModel)]="natureOperation.code" required/>
+                                                <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                                                    <small class="form-text text-danger"
+                                                    [hidden]="!editForm.controls.code?.errors?.required">
+                                                    Champ obligatoire.
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_libelle">Libellé</label>
+                                                <input type="text" class="form-control" name="libelle" id="field_libelle"
+                                                    [(ngModel)]="natureOperation.libelle" required/>
+                                                <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                                                    <small class="form-text text-danger"
+                                                    [hidden]="!editForm.controls.libelle?.errors?.required">
+                                                    Champ obligatoire.
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_typeMoyenPaiement">Type Moyen Paiement</label>
+                                                <select class="form-control" id="field_typeMoyenPaiement" name="typeMoyenPaiement" [(ngModel)]="natureOperation.typeMoyenPaiement" required>
+                                                    <option [ngValue]="null"></option>
+                                                    <option [ngValue]="typeMoyenPaiementOption.id === natureOperation.typeMoyenPaiement?.id ? natureOperation.typeMoyenPaiement : typeMoyenPaiementOption" *ngFor="let typeMoyenPaiementOption of typemoyenpaiements; trackBy: trackTypeMoyenPaiementById">{{typeMoyenPaiementOption.code}} - {{typeMoyenPaiementOption.libelle}}</option>
+                                                </select>
+                                                <div [hidden]="!(editForm.controls.typeMoyenPaiement?.dirty && editForm.controls.typeMoyenPaiement?.invalid)">
+                                                    <small class="form-text text-danger"
+                                                    [hidden]="!editForm.controls.typeMoyenPaiement?.errors?.required">
+                                                    Ce champ est obligatoire.
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-control-label" for="field_sens">Sens</label>  
+                                                <select class="form-control" id="field_natureOperation" name="natureOperation" [(ngModel)]="natureOperation.sens" required>
+                                                    <option value="ENTREE" [selected]="true">ENTREE</option>
+                                                    <option value="SORTIE">SORTIE</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+                <!-- Final Row -->
+
+                <!-- <div class="form-group" [hidden]="!natureOperation.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="natureOperation.id" readonly />
+                </div> -->
+            </div>
+            <br>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

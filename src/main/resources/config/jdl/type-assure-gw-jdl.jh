@@ -1,0 +1,8 @@
+entity TypeAssure {
+   code String required,
+   libelle String required
+}
+
+ 
+skipServer * 
+paginate * with pagination

@@ -1,0 +1,70 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 [hidden]="typeAssure.id" id="jhi-type-assure-heading">Ajouter un Type Assuré</h2>
+            <h2 [hidden]="!typeAssure.id" id="jhi-type-assure-heading">Modifier ce Type Assuré: <b>{{typeAssure.code}}</b></h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!typeAssure.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="typeAssure.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="typeAssure.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ Obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="typeAssure.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ Obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_codeTypeStructure">Code Type Structure</label>
+                    <input type="text" class="form-control" name="codeTypeStructure" id="field_codeTypeStructure"
+                        [(ngModel)]="typeAssure.codeTypeStructure" required/>
+                    <div [hidden]="!(editForm.controls.codeTypeStructure?.dirty && editForm.controls.codeTypeStructure?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.codeTypeStructure?.errors?.required">
+                        Champ Obligatoire.
+                        </small>
+                    </div>
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typestructure">Type Structure</label>
+                    <select class="form-control" id="field_typestructure" name="typestructure" [(ngModel)]="typestructure" required >
+                        <option [ngValue]="typeStructureOption.id === typestructure?.id ? typestructure : typeStructureOption" *ngFor="let typeStructureOption of typestructures">{{typeStructureOption.libelle}}</option>
+                    </select>
+                    <div [hidden]="!(editForm.controls.typestructure?.dirty && editForm.controls.typestructure?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.typestructure?.errors?.required">
+                        Champ Obligatoire.
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

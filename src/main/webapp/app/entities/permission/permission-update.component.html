@@ -1,0 +1,72 @@
+<div class="row justify-content-center">
+    <div class="col-11">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm"> 
+            <div class="form-group">
+                <h2 id="page-heading">
+                    <span>Permission</span>
+                    <div class="float-right">
+                        <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                        </button>
+                        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                        </button>
+                    </div>
+                </h2>
+                <hr>
+                <jhi-alert></jhi-alert>
+            </div>  
+            <div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_role">Rôle</label>
+                    <!-- <select style="width: 30%" class="form-control" id="field_role" name="role" [(ngModel)]="permission.role" (change)="getPermissionRole(permission.role !== null ? permission.role.id : null)" required> -->
+                    <select style="width: 30%" class="form-control" id="field_role" name="role" [(ngModel)]="permission.role" (change)="getPermissionRole(permission.role)" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="roleOption.id === permission.role?.id ? permission.role : roleOption" *ngFor="let roleOption of roles; trackBy: trackRoleById">{{roleOption.libelle}}</option>
+                    </select>
+                    <div [hidden]="!(editForm.controls.role?.dirty && editForm.controls.role?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.role?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <span>Liste des Actions</span>
+                <div class="hauteur">
+                        <div class="table-responsive" *ngIf="actions">
+                                
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                    <th><!-- <input type="checkbox" [disabled]="isSaving" name="allItemsSelected" [(ngModel)]="allItemsSelected" (change)="selectAll($event)"> --></th>
+                                    <th><span>Action</span></th>
+                                    <th><span>Application</span></th>
+                                    <th><span>Module</span></th>
+                                    <th><span>Fonctionnalité</span></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr *ngFor="let action of actions">
+                                        <td><input type="checkbox" name="action{{action.id}}" [disabled]="isSaving" [(ngModel)]="action.isChecked" (change)="add($event, action)" [checked]="verifAction(action.id)"></td>
+                                        <td>{{action.libelle}}</td>
+                                        <td>{{action.fonctionnalite.module.appli.name}}</td>
+                                        <td>{{action.fonctionnalite.module.libelle}}</td>
+                                        <td>{{action.fonctionnalite.libelle}}</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </div>
+                <hr>
+            </div>
+            <div class="float-right">
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

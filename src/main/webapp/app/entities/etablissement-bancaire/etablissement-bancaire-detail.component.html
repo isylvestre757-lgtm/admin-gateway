@@ -1,0 +1,51 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="etablissementBancaire">
+            <h2><span>Visualisation de l'Etablissement Bancaire: </span> <b>{{etablissementBancaire.libelle}}</b></h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Sigle</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.sigle}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.libelle}}</span>
+                </dd>
+                <dt><span>Adresse</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.adresse}}</span>
+                </dd>
+                <dt><span>Téléphone</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.telephone}}</span>
+                </dd>
+                <!-- <dt><span>Région</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.regionId}}</span>
+                </dd>
+                <dt><span>Département</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.departementId}}</span>
+                </dd>
+                <dt><span>Commune</span></dt>
+                <dd>
+                    <span>{{etablissementBancaire.communeId}}</span>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/etablissement-bancaire', etablissementBancaire.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

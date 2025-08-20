@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="exclusionPrestation">
+            <h2><span>Exclusion Prestation</span> {{exclusionPrestation.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Prestation</span></dt>
+                <dd>
+                    <div *ngIf="exclusionPrestation.prestation">
+                        <a [routerLink]="['/prestation', exclusionPrestation.prestation?.id, 'view']">{{exclusionPrestation.prestation?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Type Assureur</span></dt>
+                <dd>
+                    <div *ngIf="exclusionPrestation.typeAssureur">
+                        <a [routerLink]="['/type-structure', exclusionPrestation.typeAssureur?.id, 'view']">{{exclusionPrestation.typeAssureur?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/exclusion-prestation', exclusionPrestation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

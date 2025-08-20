@@ -1,0 +1,30 @@
+{
+    "name": "RoleTypeStructure",
+    "fields": [],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "role",
+            "otherEntityName": "role",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "roleTypeStructure"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "typeStructure",
+            "otherEntityName": "typeStructure",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "roleTypeStructure"
+        }
+    ],
+    "changelogDate": "20190411110847",
+    "entityTableName": "role_type_structure",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

@@ -1,0 +1,38 @@
+{
+  "generator-jhipster": {
+    "promptValues": {
+      "packageName": "sn.cmu.admin",
+      "microservicePath": "../admin"
+    },
+    "jhipsterVersion": "5.7.2",
+    "applicationType": "gateway",
+    "baseName": "admingateway",
+    "packageName": "sn.cmu.admin",
+    "packageFolder": "sn/cmu/admin",
+    "serverPort": "8082",
+    "authenticationType": "jwt",
+    "cacheProvider": "hazelcast",
+    "enableHibernateCache": false,
+    "websocket": false,
+    "databaseType": "sql",
+    "devDatabaseType": "mysql",
+    "prodDatabaseType": "mysql",
+    "searchEngine": false,
+    "messageBroker": false,
+    "serviceDiscoveryType": "eureka",
+    "buildTool": "maven",
+    "enableSwaggerCodegen": false,
+    "jwtSecretKey": "ZjU5MGE4MTU5NmNhNGIxNDg4Y2I1MmU4ODM0Mzg2MmFjZjFmYmUyNDI1N2I3MzA2YTA5ZTBlYmI0M2Y3M2JlNGYwNDRmZGRjMzkwNmY3ZWFlMTcwYjNmM2U2YWZlMTFhMDBmZmExOTRkOTU0ZmRjN2FjZTk3YzgyNDlmNjdiMDM=",
+    "clientFramework": "angularX",
+    "useSass": true,
+    "clientPackageManager": "npm",
+    "testFrameworks": [
+      "gatling",
+      "cucumber",
+      "protractor"
+    ],
+    "jhiPrefix": "jhi",
+    "otherModules": [],
+    "enableTranslation": false
+  }
+}

@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="typeCompte.id">
+                <h2 id="jhi-type-compte-heading">Ajouter un nouveau Type de Compte</h2>
+            </div>
+            <div class="form-group" [hidden]="!typeCompte.id">
+                <h2 id="jhi-type-compte-heading">Modifier ce Type de Compte: <b>{{typeCompte.libelle}}</b></h2>
+            </div>  
+            <!-- <h2 id="jhi-type-compte-heading">Create or edit a Type Compte</h2> -->
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!typeCompte.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="typeCompte.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="typeCompte.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="typeCompte.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Niveau</label>
+                    <input type="number" class="form-control" name="niveau" id="field_niveau"
+                        [(ngModel)]="typeCompte.niveau" required/>
+                    <div [hidden]="!(editForm.controls.niveau?.dirty && editForm.controls.niveau?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.niveau?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>                
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

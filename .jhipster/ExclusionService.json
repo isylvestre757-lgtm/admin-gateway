@@ -1,0 +1,37 @@
+{
+    "name": "ExclusionService",
+    "fields": [],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "serviceOffert",
+            "otherEntityRelationshipName": "exclusionService",
+            "relationshipName": "serviceOffert",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "typeStructure",
+            "otherEntityRelationshipName": "exclusionService",
+            "relationshipName": "typeAssureur",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "structure",
+            "otherEntityRelationshipName": "exclusionService",
+            "relationshipName": "gestionnaire",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190424174229",
+    "entityTableName": "exclusion_service",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

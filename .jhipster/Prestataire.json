@@ -1,0 +1,139 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "modePrestataire",
+            "otherEntityName": "tableValeur",
+            "relationshipType": "many-to-one",
+            "relationshipValidateRules": [
+                "required"
+            ],
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": false
+        },
+        {
+            "relationshipName": "region",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": false
+        },
+        {
+            "relationshipName": "departement",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": false
+        },
+        {
+            "relationshipName": "commune",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": false
+        },
+        {
+            "relationshipName": "typePrestataire",
+            "otherEntityName": "typePrestataire",
+            "relationshipType": "many-to-one",
+            "relationshipValidateRules": [
+                "required"
+            ],
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": false
+        },
+        {
+            "relationshipName": "pyramideSanitaire",
+            "otherEntityName": "pyramideSanitaire",
+            "relationshipType": "many-to-one",
+            "relationshipValidateRules": [
+                "required"
+            ],
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "prestataire",
+            "otherEntityRelationshipNameUndefined": true
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "code",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "libelle",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "contactEmail",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "sigle",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "adresse",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "telephone",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "fax",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "email",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "sitWeb",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "horaire",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "latitude",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "longitude",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "precision",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "altitude",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "contactNom",
+            "fieldType": "String"
+        }
+    ],
+    "changelogDate": "20190222123820",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "prestataire",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

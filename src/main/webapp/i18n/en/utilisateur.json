@@ -1,0 +1,34 @@
+{
+    "jhipsterApp": {
+        "utilisateur": {
+            "home": {
+                "title": "Utilisateurs",
+                "createLabel": "Create a new Utilisateur",
+                "createOrEditLabel": "Create or edit a Utilisateur"
+            },
+            "created": "A new Utilisateur is created with identifier {{ param }}",
+            "updated": "A Utilisateur is updated with identifier {{ param }}",
+            "deleted": "A Utilisateur is deleted with identifier {{ param }}",
+            "delete": {
+                "question": "Are you sure you want to delete Utilisateur {{ id }}?"
+            },
+            "detail": {
+                "title": "Utilisateur"
+            },
+            "login": "Login",
+            "password": "Password",
+            "statut": "Statut",
+            "nom": "Nom",
+            "prenom": "Prenom",
+            "sexe": "Sexe",
+            "telephone": "Telephone",
+            "email": "Email",
+            "cin": "Cin",
+            "matricule": "Matricule",
+            "lieuNaissance": "Lieu Naissance",
+            "fonction": "Fonction",
+            "role": "Role",
+            "structure": "Structure"
+        }
+    }
+}

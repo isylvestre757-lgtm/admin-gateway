@@ -1,0 +1,34 @@
+<div>
+  
+    <jhi-alert></jhi-alert>
+
+    <div>
+        <input #gb type="text" pInputText size="50" placeholder="Global Filter">
+        <ay-treeTable  [value]="nodesP.data" [globalFilter]="gb" [rows]="10" [paginator]="true" [pageLinks]="3"  selectionMode="single" [rowsPerPageOptions]="[5,10,20]" [(selection)]="selectedRows"
+        (onNodeSelect)="nodeSelect($event)" [tableStyle]="{'table-layout': 'fixed'}">
+            <ay-column field="classeCompte" header="Classe compte"></ay-column>
+            <ay-column field="typeCompte" header="Type compte"></ay-column>
+            <ay-column field="numero" header="Numero"></ay-column>
+            <ay-column field="libelle" header="Libelle"></ay-column>
+            <ay-column field="feuille" header="Feuille"></ay-column>
+            <ay-column field="compteAffilie" header="Compte Affilie"></ay-column>
+            <ay-column field="compteId" header="">
+                <ng-template let-col let-node="rowData" pTemplate="body" >
+                    <button type="submit" 
+                            [routerLink]="['/compte', node.data[col.field], 'view']"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline"></span>
+                        </button>
+                    <button type="submit" 
+                            [routerLink]="['/compte', node.data[col.field], 'edit']"
+                            class="btn btn-primary btn-sm">
+                        <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                    </button>
+                   
+                </ng-template>
+            </ay-column>   
+        </ay-treeTable>
+    </div>
+</div>    

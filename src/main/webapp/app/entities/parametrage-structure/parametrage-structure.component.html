@@ -1,0 +1,74 @@
+<div>
+    <h2 id="page-heading">
+        <span>Parametrage Structures</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-parametrage-structure" [routerLink]="['/parametrage-structure/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Ajout d'un nouveau Parametrage Structure
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="parametrageStructures">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="valeur"><span>Valeur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="tableValeur.id"><span>Table Valeur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="structure.id"><span>Structure</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let parametrageStructure of parametrageStructures ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/parametrage-structure', parametrageStructure.id, 'view' ]">{{parametrageStructure.id}}</a></td> -->
+                <td>{{parametrageStructure.valeur}}</td>
+                <td>
+                    <div *ngIf="parametrageStructure.tableValeur">
+                        <a [routerLink]="['../table-valeur', parametrageStructure.tableValeur?.id, 'view' ]" >{{parametrageStructure.tableValeur?.libelle}}</a>
+                    </div>
+                </td>
+                <!-- <td>
+                    <div *ngIf="parametrageStructure.structure">
+                        <a [routerLink]="['../structure', parametrageStructure.structure?.id, 'view' ]" >{{parametrageStructure.structure?.id}}</a>
+                    </div>
+                </td> -->
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/parametrage-structure', parametrageStructure.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Details</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/parametrage-structure', parametrageStructure.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'parametrage-structure/'+ parametrageStructure.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="parametrageStructures && parametrageStructures.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

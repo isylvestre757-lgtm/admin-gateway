@@ -1,0 +1,36 @@
+{
+    "name": "Permission",
+    "fields": [
+        {
+            "fieldName": "statut",
+            "fieldType": "Boolean",
+            "fieldValidateRules": [
+                "required"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "role",
+            "otherEntityName": "role",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "action",
+            "otherEntityName": "action",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190218115749",
+    "entityTableName": "permission",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

@@ -1,0 +1,25 @@
+{
+    "jhipsterApp": {
+        "fonctionnalite": {
+            "home": {
+                "title": "Fonctionnalites",
+                "createLabel": "Créer un nouveau Fonctionnalite",
+                "createOrEditLabel": "Créer ou éditer un Fonctionnalite"
+            },
+            "created": "Un nouveau Fonctionnalite a été créé avec l'identifiant {{ param }}",
+            "updated": "Le Fonctionnalite avec l'identifiant {{ param }} a été mis à jour",
+            "deleted": "Le Fonctionnalite avec l'identifiant {{ param }} a été supprimé",
+            "delete": {
+                "question": "Etes-vous certain de vouloir supprimer le Fonctionnalite {{ id }} ?"
+            },
+            "detail": {
+                "title": "Fonctionnalite"
+            },
+            "code": "Code",
+            "libelle": "Libelle",
+            "description": "Description",
+            "module": "Module",
+            "action": "Action"
+        }
+    }
+}

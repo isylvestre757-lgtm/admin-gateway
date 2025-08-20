@@ -1,0 +1,59 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="medicament">
+            <h2><span>Médicament</span> [<b>{{medicament.nomCommercial}}</b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Nom Commercial</span></dt>
+                <dd>
+                    <span>{{medicament.nomCommercial}}</span>
+                </dd>
+                <dt><span>DCI</span></dt>
+                <dd>
+                    <span>{{medicament.dci}}</span>
+                </dd>
+                <dt><span>Dosage</span></dt>
+                <dd>
+                    <span>{{medicament.dosage}}</span>
+                </dd>
+                <dt><span>Forme Pharmaceutique</span></dt>
+                <dd>
+                    <span>{{medicament.formePharmaceutique}}</span>
+                </dd>
+                <dt><span>Présentation</span></dt>
+                <dd>
+                    <span>{{medicament.presentation}}</span>
+                </dd>
+                <dt><span>Prix Public</span></dt>
+                <dd>
+                    <span>{{medicament.prixPublic}}</span>
+                </dd>
+                <dt><span>Laboratoire</span></dt>
+                <dd>
+                    <span>{{medicament.laboratoire}}</span>
+                </dd>
+                <dt><span>N° Autorisation</span></dt>
+                <dd>
+                    <span>{{medicament.numAutorisation}}</span>
+                </dd>
+                <dt><span>Date Autorisation</span></dt>
+                <dd>
+                    <span>{{medicament.dateAutorisation | date:'dd/MM/yyyy'}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/medicament', medicament.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier </span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="prestataire">
+            <h2><span>Prestataire</span> [<b> {{prestataire.libelle}} </b>]</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.code}}</span>
+                </dd>
+                <dt><span>Libelle</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.libelle}}</span>
+                </dd>
+                <dt><span>Contact Email</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.contactEmail}}</span>
+                </dd>
+                <dt><span>Sigle</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.sigle}}</span>
+                </dd>
+                <dt><span>Adresse</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.adresse}}</span>
+                </dd>
+                <dt><span>Telephone</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.telephone}}</span>
+                </dd>
+                <dt><span>Fax</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.fax}}</span>
+                </dd>
+                <dt><span>Email</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.email}}</span>
+                </dd>
+                <dt><span>Site Web</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.siteWeb}}</span>
+                </dd>
+                <dt><span>Horaire</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.horaire}}</span>
+                </dd>
+                <dt><span>Latitude</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.latitude}}</span>
+                </dd>
+                <dt><span>Longitude</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.longitude}}</span>
+                </dd>
+                <!-- <dt><span>Precision</span></dt>
+                <dd>
+                    <span>{{prestataire.precision}}</span>
+                </dd>
+                <dt><span>Altitude</span></dt>
+                <dd>
+                    <span>{{prestataire.altitude}}</span>
+                </dd> -->
+                <dt><span>Contact Nom</span></dt>
+                <dd>
+                    <span>{{prestataire.structure.contactNom}}</span>
+                </dd>
+                <dt><span>Mode Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.modePrestataire">
+                        <a [routerLink]="['/table-valeur', prestataire.modePrestataire?.id, 'view']">{{prestataire.modePrestataire?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Region</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.structure.region">
+                        <a [routerLink]="['/localite', prestataire.structure.region?.id, 'view']">{{prestataire.structure.region?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Departement</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.structure.departement">
+                        <a [routerLink]="['/localite', prestataire.structure.departement?.id, 'view']">{{prestataire.structure.departement?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Commune</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.structure.commune">
+                        <a [routerLink]="['/localite', prestataire.structure.commune?.id, 'view']">{{prestataire.structure.commune?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Type Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.typePrestataire">
+                        <a [routerLink]="['/type-prestataire', prestataire.typePrestataire?.id, 'view']">{{prestataire.typePrestataire?.libelle}}</a>
+                    </div>
+                </dd>
+                <dt><span>Pyramide Sanitaire</span></dt>
+                <dd>
+                    <div *ngIf="prestataire.pyramideSanitaire">
+                        <a [routerLink]="['/pyramide-sanitaire', prestataire.pyramideSanitaire?.id, 'view']">{{prestataire.pyramideSanitaire?.libelle}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/prestataire', prestataire.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

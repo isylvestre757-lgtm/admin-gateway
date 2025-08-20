@@ -1,0 +1,72 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "localite",
+            "otherEntityName": "localite",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "population",
+            "otherEntityRelationshipNameUndefined": true
+        },
+        {
+            "relationshipName": "zoneGeographique",
+            "otherEntityName": "tableValeur",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "population",
+            "otherEntityRelationshipNameUndefined": true
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "dateInsert",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "dateUpdate",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "userInsert",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "userUpdate",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "version",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "nbHomme",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "nbFemme",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "nbTotal",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "populCible",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "anneeRecensement",
+            "fieldType": "Integer"
+        }
+    ],
+    "changelogDate": "20190729182148",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "population",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

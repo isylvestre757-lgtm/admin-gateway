@@ -1,0 +1,65 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="typeStructure.id">
+                    <h2 id="jhi-type-structure-heading">Ajouter un Type de Structure</h2>
+                </div>
+                <div class="form-group" [hidden]="!typeStructure.id">
+                    <h2 id="jhi-type-structure-heading">Modifier ce Type de Structure: <b>{{typeStructure.libelle}}</b></h2>
+            </div>            
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!typeStructure.id">
+                    <label hidden for="id">ID</label>
+                    <input hidden type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="typeStructure.id" readonly />
+                </div>
+                <div class="form-group">
+
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="typeStructure.code" required maxlength="50"/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="typeStructure.libelle" required maxlength="50"/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_categorie">Catégorie</label>
+                    <select class="form-control" id="field_categorie" name="categorie" [(ngModel)]="typeStructure.categorie" required >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="categorieOption.id === typeStructure.categorie?.id ? typeStructure.categorie : categorieOption" *ngFor="let categorieOption of categories; trackBy: trackCategorieById">{{categorieOption.libelle}}</option>
+                    </select>
+                    <div [hidden]="!(editForm.controls.categorie?.dirty && editForm.controls.categorie?.invalid)">
+                        <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.categorie?.errors?.required">
+                                Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

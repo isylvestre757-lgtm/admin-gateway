@@ -1,0 +1,56 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "prestataire",
+            "otherEntityName": "prestataire",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": false,
+            "otherEntityRelationshipName": "tarif"
+        },
+        {
+            "relationshipName": "typePrestataire",
+            "otherEntityName": "typePrestataire",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": false,
+            "otherEntityRelationshipName": "tarif"
+        },
+        {
+            "relationshipName": "tarif",
+            "otherEntityName": "tarif",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "tarif",
+            "otherEntityRelationshipNameUndefined": true
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "tarifMin",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "tarifMax",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "estFixe",
+            "fieldType": "Boolean"
+        },
+        {
+            "fieldName": "estUnitaire",
+            "fieldType": "Boolean"
+        }
+    ],
+    "changelogDate": "20191016114950",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "tarif",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

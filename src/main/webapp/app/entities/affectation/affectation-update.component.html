@@ -1,0 +1,66 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="form-group" [hidden]="affectation.id">
+                <h2 id="jhi-affectation-heading">Ajouter une nouvelle Affectation</h2>
+            </div>
+            <div class="form-group" [hidden]="!affectation.id">
+                <h2 id="jhi-affectation-heading">Modifier cette Affectation</h2>
+            </div> 
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+<!--                 <div class="form-group" [hidden]="!affectation.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="affectation.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_codeStructure">Code Structure</label>
+                    <input type="text" class="form-control" name="codeStructure" id="field_codeStructure"
+                        [(ngModel)]="affectation.codeStructure" required/>
+                    <div [hidden]="!(editForm.controls.codeStructure?.dirty && editForm.controls.codeStructure?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.codeStructure?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_codeRole">Code Role</label>
+                    <input type="text" class="form-control" name="codeRole" id="field_codeRole"
+                        [(ngModel)]="affectation.codeRole" required/>
+                    <div [hidden]="!(editForm.controls.codeRole?.dirty && editForm.controls.codeRole?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.codeRole?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userId">User Id</label>
+                    <input type="number" class="form-control" name="userId" id="field_userId"
+                        [(ngModel)]="affectation.userId" required/>
+                    <div [hidden]="!(editForm.controls.userId?.dirty && editForm.controls.userId?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.userId?.errors?.required">
+                        Champ obligatoire.
+                        </small>
+                        <small class="form-text text-danger"
+                            [hidden]="!editForm.controls.userId?.errors?.number">
+                            Ce champ doit être un nombre.
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

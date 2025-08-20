@@ -1,0 +1,102 @@
+<div>
+    <h2 id="page-heading">
+        <span>Pyramide Sanitaire : </span>Hiérarchie Pyramide Administrative
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-pyramide-sanitaire" [routerLink]="['/pyramide-sanitaire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Ajouter une nouvelle Pyramide Sanitaire
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <jhi-pyramide-sanitaire-tree></jhi-pyramide-sanitaire-tree>test
+    <br/>
+    <div class="table-responsive" *ngIf="pyramideSanitaires">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+           <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libelle</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+           <!--  <th jhiSortBy="contactNom"><span>Contact Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="contactTelephone"><span>Contact Telephone</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="contactEmail"><span>Contact Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="adresseStructure"><span>Adresse Structure</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="telephoneStructure"><span>Telephone Structure</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="emailStructure"><span>Email Structure</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+            <th jhiSortBy="niveau.id"><span>Niveau</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="pyramideSanitaire.id"><span>Pyramide Sanitaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="region.id"><span>Region</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="departement.id"><span>Departement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let pyramideSanitaire of pyramideSanitaires ;trackBy: trackId">
+                <!--<td><a [routerLink]="['/pyramide-sanitaire', pyramideSanitaire.id, 'view' ]">{{pyramideSanitaire.id}}</a></td>-->
+                <td>{{pyramideSanitaire.code}}</td>
+                <td>{{pyramideSanitaire.libelle}}</td>
+              <!--  <td>{{pyramideSanitaire.contactNom}}</td>
+                <td>{{pyramideSanitaire.contactTelephone}}</td>
+                <td>{{pyramideSanitaire.contactEmail}}</td>
+                <td>{{pyramideSanitaire.adresseStructure}}</td>
+                <td>{{pyramideSanitaire.telephoneStructure}}</td>
+                <td>{{pyramideSanitaire.emailStructure}}</td>-->
+                <td>
+                    <div *ngIf="pyramideSanitaire.niveau">
+                        {{pyramideSanitaire.niveau?.libelle}} 
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="pyramideSanitaire.pyramideSanitaire">
+                        {{pyramideSanitaire.pyramideSanitaire?.libelle}} 
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="pyramideSanitaire.region">
+                        {{pyramideSanitaire.region?.libelle}} 
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="pyramideSanitaire.departement">
+                         {{pyramideSanitaire.departement?.libelle}} 
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/pyramide-sanitaire', pyramideSanitaire.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Visualiser</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/pyramide-sanitaire', pyramideSanitaire.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', 'pyramide-sanitaire', { outlets: { popup: pyramideSanitaire.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="pyramideSanitaires && pyramideSanitaires.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

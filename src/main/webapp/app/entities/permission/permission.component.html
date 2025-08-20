@@ -1,0 +1,86 @@
+<div>
+    <h2 id="page-heading">
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-permission" [routerLink]="['/permission/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une nouvelle Permission
+            </span>
+        </button>
+    </h2>
+    <h3>Recherche</h3>
+    <div id="navcontainer" [ngClass]="{'list-group-item': true}">
+        <ul>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_role">Rôle</label>
+                <select   id="field_role" name="role" [(ngModel)]="role" (change)="getPermissionRole(role)">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="roleOption.id === role?.id ? role : roleOption" *ngFor="let roleOption of roles; trackBy: trackRoleById">{{roleOption.libelle}}</option>
+                </select>
+            </li>
+        </ul>
+    </div> 
+    <jhi-alert></jhi-alert>
+    <br/>
+    <h3><span>Liste des permissions</span></h3>
+    <div class="table-responsive" *ngIf="permissions">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="statut"><span>Statut</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="role.id"><span>Rôle</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="action.id"><span>Action</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let permission of permissionsRole ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/permission', permission.id, 'view' ]">{{permission.id}}</a></td>
+                <td>{{permission.statut}}</td> -->
+                <td>
+                    <div *ngIf="permission.role">
+                        <a [routerLink]="['../role', permission.role?.id, 'view' ]" >{{permission.role?.libelle}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="permission.action">
+                        <a [routerLink]="['../action', permission.action?.id, 'view' ]" >{{permission.action?.libelle}}</a>
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/permission', permission.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <!-- <button type="submit"
+                                [routerLink]="['/permission', permission.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Éditer</span>
+                        </button> -->
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'permission/'+ permission.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="permissions && permissions.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

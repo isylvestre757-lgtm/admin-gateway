@@ -1,0 +1,78 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 [hidden]="tarif.id" id="jhi-tarif-heading">Ajouter un Tarif</h2>
+            <h2 [hidden]="!tarif.id" id="jhi-tarif-heading">Modifier ce Tarif: <b>{{tarif.prestation?.libelle}}</b></h2>
+            <div>
+                <jhi-alert></jhi-alert>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!tarif.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="tarif.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tarifMin">Tarif Min</label>
+                    <input type="number" class="form-control" name="tarifMin" id="field_tarifMin"
+                        [(ngModel)]="tarif.tarifMin" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tarifMax">Tarif Max</label>
+                    <input type="number" class="form-control" name="tarifMax" id="field_tarifMax"
+                        [(ngModel)]="tarif.tarifMax" required/>
+                </div>
+                <div class="form-group">
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" name="estFixe" id="field_estFixe"
+                        [(ngModel)]="tarif.estFixe" />
+                        <label class="custom-control-label"  for="field_estFixe">Est Fixe</label>
+                    </div> 
+                </div>
+                <div class="form-group">
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" name="estUnitaire" id="field_estUnitaire"
+                            [(ngModel)]="tarif.estUnitaire" />
+                        <label class="custom-control-label" for="field_estUnitaire">Est Unitaire</label>
+                    </div>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_prestataire">Prestataire</label>
+                    <select class="form-control" id="field_prestataire" name="prestataire" [(ngModel)]="tarif.prestataire" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="prestataireOption.id === tarif.prestataire?.id ? tarif.prestataire : prestataireOption" *ngFor="let prestataireOption of prestataires; trackBy: trackPrestataireById">{{prestataireOption.libelle}}</option>
+                    </select>
+                </div> -->
+                <div class="form-group">
+                        <label class="form-control-label" for="field_prestation">Prestation</label>
+                        <select class="form-control" id="field_prestation" name="prestation" [(ngModel)]="tarif.prestation" required>
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="prestationOption.id === tarif.prestation?.id ? tarif.prestation : prestationOption" *ngFor="let prestationOption of prestations; trackBy: trackPrestationById">{{prestationOption.libelle}}</option>
+                        </select>
+                    </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typePrestataire">Type Prestataire</label>
+                    <select class="form-control" id="field_typePrestataire" name="typePrestataire" [(ngModel)]="tarif.typePrestataire" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="typePrestataireOption.id === tarif.typePrestataire?.id ? tarif.typePrestataire : typePrestataireOption" *ngFor="let typePrestataireOption of typeprestataires; trackBy: trackTypePrestataireById">{{typePrestataireOption.libelle}}</option>
+                    </select>
+                </div>
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_tarif">Tarif</label>
+                    <select class="form-control" id="field_tarif" name="tarif" [(ngModel)]="tarif.tarif" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="tarifOption.id === tarif.tarif?.id ? tarif.tarif : tarifOption" *ngFor="let tarifOption of tarifs; trackBy: trackTarifById">{{tarifOption.id}}</option>
+                    </select>
+                </div> -->
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,219 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <div class="float-right">
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+            <div class="form-group" [hidden]="unitePrestation.id">
+                <h2 id="jhi-unite-prestation-heading">Ajout Unite Prestation</h2>
+            </div>
+            <div class="form-group" [hidden]="!unitePrestation.id">
+                <h2 id="jhi-unite-prestation-heading">Modification: <b>{{unitePrestation.unite}}</b></h2>
+            </div>
+
+           
+            
+                <jhi-alert>cscdc</jhi-alert>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code </label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="unitePrestation.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Unités </label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="unitePrestation.unite" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_niveau">Niveau :  </label><br> 
+                    <input type="checkbox"  name="estPS" id="field_estPS"
+                    [(ngModel)]="unitePrestation.estPS" />
+                <label  for="field_estPS">Poste de santé   </label>  <br> 
+     
+                <input type="checkbox"  name="estCS" id="field_estCS"
+                [(ngModel)]="unitePrestation.estCS" />
+            <label  for="field_estCS">Centre de santé   </label><br> 
+            <input type="checkbox"  name="estEPS" id="field_estEPS"
+            [(ngModel)]="unitePrestation.estEPS" />
+        <label  for="field_estEPS">Etablissement public de santé   </label>
+                  <!--   <div class="form-group">
+                        <label for="field_estPS">
+                          <input type="checkbox" name="estPS" [(ngModel)]="unitePrestation.estPS" id="field_estPS" formControlName="estPS" />
+                          <strong></strong>
+                        </label>
+                        <label for="field_estCS">
+                          <input
+                            type="checkbox"
+                            [(ngModel)]="unitePrestation.estCS"
+                            name="estCS"
+                            id="field_estCS"
+                            formControlName="estCS"
+                          />
+                          <strong>Centre de santé</strong>
+                        </label>
+
+                        <label for="field_estEPS">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="unitePrestation.estEPS"
+                              name="estEPS"
+                              id="field_estEPS"
+                              formControlName="estEPS"
+                            />
+                            <strong>Etablissement centre de santé</strong>
+                          </label>
+                      </div> -->
+                </div>
+
+             <!--    <div class="form-group">
+                    <label class="form-control-label" for="field_typeService">Type Service</label>
+                    <select class="form-control" id="field_typeService" name="typeService" [(ngModel)]="unitePrestation.typeService" (change)="choix(unitePrestation.typeService)" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="typeServiceOption.id === unitePrestation.typeService?.id ? unitePrestation.typeService : typeServiceOption" *ngFor="let typeServiceOption of typeservices; trackBy: trackTypeServiceById">{{typeServiceOption.libelle}}</option>
+                    </select>
+                </div> -->
+            
+
+            <div class="table-responsive" *ngIf="prestations">
+                <dt><span>Liste des Prestations</span></dt>
+
+                <div class="row">
+                    <div class="col-10 mt-5 mb-2">
+                        <div class="input-group" id="adv-search">
+                            <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCle" placeholder="code, libelle " />
+                            <div class="input-group-btn">
+                                <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                                </div>
+
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-danger" (click)="effacer()"><fa-icon [icon]="'times'"></fa-icon></button>
+                                  </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped">
+                    <thead>
+                    <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transitionPrestations.bind(this)">
+                    <!-- <th><input name="allItemsSelected" type="checkbox" [disabled]="isSaving" [(ngModel)]="allItemsSelected" (change)="selectAll($event)"></th>-->
+                   <th></th>
+                    <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th> 
+                    <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+
+                     <!-- <th jhiSortBy="prix"><span>Prix</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="prixFixe"><span>Prix Fixe</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+                    </tr>
+                    </thead>
+                    <!-- <tbody infinite-scroll (scrolled)="loadPagePrestations(page + 1)" [infiniteScrollDisabled]="page >= links['last']" [infiniteScrollDistance]="0"> -->
+                    <tbody>
+                        <tr *ngFor="let prestation of prestations">
+                        <td><input type="checkbox" name="itemsSelected{{prestation.id}}" [disabled]="isSaving" [(ngModel)]="prestation.isChecked" (change)="add($event, prestation)"></td>
+                        <td>{{prestation.code}}</td>
+                        <td>{{prestation.libelle}}</td>
+
+                       
+                        
+                        <!-- <td>{{prestation.prix}}</td>
+                        <td>{{prestation.prixFixe}}</td> -->
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div *ngIf="prestations && prestations.length">
+                <div class="row justify-content-center">
+                    <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+                </div>
+                <div class="row justify-content-center">
+                    <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPagePrestations(page)"></ngb-pagination>
+                </div>
+            </div>
+            <!-- <div *ngIf="prestations && prestations.length">
+                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="pageSize" ></ngb-pagination>
+
+                <div class="row justify-content-center">
+                    <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+                </div>
+                <div class="row justify-content-center">
+                    <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPagePrestations(page)"></ngb-pagination>
+                </div>
+            </div> -->
+        
+            
+
+            
+<!-- 
+            <div class="table-responsive" *ngIf="medicaments  && unitePrestation?.typeService?.niveau === 'MEDICAMENT'">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transitionMedicaments.bind(this)">
+                        <th> <input type="checkbox" [disabled]="isSaving" name="allItemsSelected" [(ngModel)]="allItemsSelected" (change)="selectAll($event)"> </th>
+                        <!-- <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+                        <!-- <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th> 
+                        <th jhiSortBy="nomCommercial"><span>Nom Commercial</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                         <th jhiSortBy="dci"><span>DCI</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                        <th jhiSortBy="dosage"><span>Dosage</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+                        <!-- <th jhiSortBy="formePharmaceutique"><span>Forme Pharmaceutique</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                        <th jhiSortBy="presentation"><span>Présentation</span> <fa-icon [icon]="'sort'"></fa-icon></th> 
+                        <th jhiSortBy="prixPublic"><span>Prix Public</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                         <th jhiSortBy="nomenclature"><span>Nomenclature</span> <fa-icon [icon]="'sort'"></fa-icon></th> 
+                        </tr>
+                        </thead>
+                         <tbody infinite-scroll (scrolled)="loadPageMedicaments(page + 1)" [infiniteScrollDisabled]="page >= links['last']" [infiniteScrollDistance]="0"> 
+                        <tbody>
+                            <tr *ngFor="let medicament of medicaments">
+                            <td><input type="checkbox" name="itemsSelected{{medicament.id}}" [disabled]="isSaving" [(ngModel)]="medicament.isChecked" (change)="add($event, medicament)"></td>
+                             <td>{{medicament.code}}</td> -->
+                            <!-- <td>{{medicament.libelle}}</td> 
+                            <td>{{medicament.nomCommercial}}</td>
+                           <td>{{medicament.dci}}</td>
+                            <td>{{medicament.dosage}}</td> -->
+                            <!-- <td>{{medicament.formePharmaceutique}}</td>
+                            <td>{{medicament.presentation}}</td> 
+                            <td>{{medicament.prixPublic}}</td>
+                             <td>{{medicament.nomenclature}}</td> 
+                        </tr>
+                        </tbody>
+                    </table>
+                </div> -->
+               
+          <!--       <div *ngIf="medicaments && medicaments.length">
+                    <div class="row justify-content-center">
+                        <jhi-item-count [page]="pageMed" [total]="totalItemsMed" [maxSize]="5" [itemsPerPage]="itemsPerPageMed"></jhi-item-count>
+                    </div>
+                    <div class="row justify-content-center">
+                        <ngb-pagination [collectionSize]="totalItemsMed" [(page)]="pageMed" [pageSize]="itemsPerPageMed" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPageMedicaments(pageMed)"></ngb-pagination>
+                    </div>
+                </div> -->
+
+                <div>
+                        <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                        </button>
+                        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                        </button>
+                    </div>
+        </form>
+    </div>
+</div>

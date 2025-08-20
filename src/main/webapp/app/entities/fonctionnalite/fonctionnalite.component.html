@@ -1,0 +1,97 @@
+<div>
+    <h2 id="page-heading">
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-fonctionnalite" [routerLink]="['/fonctionnalite/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une nouvelle Fonctionnalité
+            </span>
+        </button>
+    </h2>
+    <h3>Recherche</h3>
+    <div id="navcontainer" [ngClass]="{'list-group-item': true}">
+        <ul>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_appli">Application</label>
+                <select   id="field_appli" name="appli" [(ngModel)]="appli" (change)="getModuleAppli(appli !== null ? appli.id : null)">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="appliOption.id === appli?.id ? appli : appliOption" *ngFor="let appliOption of applis; trackBy: trackAppliById">{{appliOption.name}}</option>
+                </select>
+            </li>
+            <li class="col-sm-12 col-lg-4 col-md-6">
+                <label  for="field_appli">Module</label>
+                <select  id="field_module" name="module" [(ngModel)]="module" (change)="getFonctionnaliteModule(appli !== null ? appli.id : null, module !== null ? module.id : null)">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="moduleOption.id === module?.id ? module : moduleOption" *ngFor="let moduleOption of modulesAppli; trackBy: trackModuleById">{{moduleOption.libelle}}</option>
+                </select>
+            </li>
+        </ul>
+    </div> 
+    <jhi-alert></jhi-alert>
+    <br/>
+    <h3><span>Liste des fonctionnalités</span></h3>
+    <div class="table-responsive" *ngIf="fonctionnalites">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="description"><span>Description</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="description"><span>Chemin d'accés</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="description"><span>Icon</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="module.id"><span>Module</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="ordre"><span>Ordre</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let fonctionnalite of fonctionnalitesRecherchees ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/fonctionnalite', fonctionnalite.id, 'view' ]">{{fonctionnalite.id}}</a></td> -->
+                <td>{{fonctionnalite.code}}</td>
+                <td>{{fonctionnalite.libelle}}</td>
+                <!-- <td>{{fonctionnalite.description}}</td> -->
+                <td>{{fonctionnalite.routerLink}}</td>
+                <!-- <td>{{fonctionnalite.icon}}</td> -->
+                <td>
+                    <div *ngIf="fonctionnalite.module">
+                        <a [routerLink]="['../module', fonctionnalite.module?.id, 'view' ]" >{{fonctionnalite.module?.libelle}}</a>
+                    </div>
+                </td>
+                <td>{{fonctionnalite.ordre}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/fonctionnalite', fonctionnalite.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/fonctionnalite', fonctionnalite.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'fonctionnalite/'+ fonctionnalite.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- <div *ngIf="fonctionnalitesRecherchees && fonctionnalitesRecherchees.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="queryCount" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div> -->
+</div>

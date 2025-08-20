@@ -1,0 +1,86 @@
+<div>
+    <h2 id="page-heading">
+        <span>Médicaments</span>
+    </h2>
+    <input class="btn btn-primary float-left jh-create-entity create-nomenclature" type="file" style="display: inline-block;" (change)="incomingfile($event)" placeholder="Charger fichier excel" accept=".xlsx">
+    <button id="jh-create-entity" [disabled]="isSaving" class="ml-1 btn btn-primary  bordered jh-create-entity create-nomenclature" (click)="saveMany()">
+        <fa-icon [icon]="'plus'"></fa-icon>
+        <span >
+            Ajouter liste Médicaments
+        </span>
+    </button>
+    <img src="../../../content/images/chargement.gif" *ngIf="isSaving" />  
+    <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-medicament" [routerLink]="['/medicament/new']">
+        <fa-icon [icon]="'plus'"></fa-icon>
+        <span >
+            Ajouter un nouveau Médicament
+        </span>
+    </button>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="medicaments">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="nomCommercial"><span>Nom Commercial</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="dci"><span>DCI</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="dosage"><span>Dosage</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="formePharmaceutique"><span>Forme Pharmaceutique</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="presentation"><span>Présentation</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="prixPublic"><span>Prix Public</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="laboratoire"><span>Laboratoire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="numAutorisation"><span>Num Autorisation</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateAutorisation"><span>Date Autorisation</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let medicament of medicaments ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/medicament', medicament.id, 'view' ]">{{medicament.id}}</a></td> -->
+                <td>{{medicament.nomCommercial}}</td>
+                <!-- <td>{{medicament.dci}}</td> -->
+                <!-- <td>{{medicament.dosage}}</td> -->
+                <td>{{medicament.formePharmaceutique}}</td>
+                <!-- <td>{{medicament.presentation}}</td> -->
+                <td>{{medicament.prixPublic}}</td>
+                <!-- <td>{{medicament.laboratoire}}</td>
+                <td>{{medicament.numAutorisation}}</td>
+                <td>{{medicament.dateAutorisation}}</td> -->
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/medicament', medicament.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/medicament', medicament.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'medicament/'+ medicament.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="medicaments && medicaments.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="queryCount" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

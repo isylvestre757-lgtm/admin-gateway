@@ -1,0 +1,104 @@
+<div>
+    <h2 id="page-heading">
+        <span>Nature Opérations</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-nature-operation" [routerLink]="['/nature-operation/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une nouvelle Nature Opération
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <!-- <div>
+        <ejs-treeview id="treeFieldsNature" [fields]="treeFieldsNature"></ejs-treeview > 
+    </div>   
+    <div>
+        *****************************************************
+        <ejs-treeview id="myTrees" [fields]="treeFields"></ejs-treeview > 
+    </div>          -->
+    <br/>
+    <div class="table-responsive" *ngIf="natureOperations">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="typePlanComptable" width='12%'><span>Type Plan Comptable</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="code" width='10%'><span>code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle" width='28%'><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="typeMoyenPaiement.code" width='10%'><span>Type Moyen Paiement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="sens" width='5%'><span>Sens</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="comptePrincipal.id" width='11%'><span>Compte Principal</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="compteSecondaire.id" width='12%'><span>Compte Secondaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="categorieOperation" width='12%'><span>Catégorie Opération</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th width='10%'></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let natureOperation of natureOperations ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/nature-operation', natureOperation.id, 'view' ]">{{natureOperation.id}}</a></td> -->
+                <td width='12%'>
+                    <div *ngIf="natureOperation.typePlanComptable">
+                        <a [routerLink]="['../type-plan-comptable', natureOperation.typePlanComptable?.id, 'view' ]" >{{natureOperation.typePlanComptable?.code}}</a>
+                    </div>
+                </td>       
+                <td width='28%'>{{natureOperation.code}}</td>         
+                <td width='28%'>{{natureOperation.libelle}}</td>
+                <td width='10%'>
+                    <div *ngIf="natureOperation.typeMoyenPaiement">
+                        <a [routerLink]="['../type-moyen-paiement', natureOperation.typeMoyenPaiement?.id, 'view' ]" >{{natureOperation.typeMoyenPaiement?.libelle}}</a>
+                    </div>
+                </td>                
+                <td width='5%'>{{natureOperation.sens}}</td>
+                <td width='11%'>
+                    <div *ngIf="natureOperation.comptePrincipal">
+                        <a [routerLink]="['../compte', natureOperation.comptePrincipal?.id, 'view' ]" >{{natureOperation.comptePrincipal?.numero}}</a>
+                    </div>
+                </td>
+                <td width='12%'>
+                    <div *ngIf="natureOperation.compteSecondaire">
+                        <a [routerLink]="['../compte', natureOperation.compteSecondaire?.id, 'view' ]" >{{natureOperation.compteSecondaire?.numero}}</a>
+                    </div>
+                </td>
+                <td width='12%'>
+                    <div *ngIf="natureOperation.categorieOperation">
+                        <a [routerLink]="['../categorie-operation', natureOperation.categorieOperation?.id, 'view' ]" >{{natureOperation.categorieOperation?.libelle}}</a>
+                    </div>
+                </td>  
+                <td class="text-right" width='10%'>
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/nature-operation', natureOperation.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/nature-operation', natureOperation.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'nature-operation/'+ natureOperation.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="natureOperations && natureOperations.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="localite">
+            <h2><span>Localité</span> [<b>{{localite.libelle}}</b>]</h2>
+            <hr>
+            <jhi-alert></jhi-alert>
+
+            <table style="width: 100%">
+
+                <tr>
+                 <td style="width: 50%">
+                    <dl class="row-md jh-entity-details">
+                 
+                        <dt><span>Libellé</span></dt>
+                        <dd>
+                            <span>{{localite.libelle}}</span>
+                        </dd>
+                         
+                        <dt><span>Pays</span></dt>
+                        <dd>
+                            <div *ngIf="localite.pays">
+                              {{localite.pays?.libelle}} 
+                            </div>
+                        </dd>
+                        <dt><span>Type</span></dt>
+                        <dd>
+                            <div *ngIf="localite.type">
+                                 {{localite.type?.libelle}} 
+                            </div>
+                        </dd>
+                    </dl>
+
+                 </td>
+                 
+                 <td>
+                    <dl class="row-md jh-entity-details"  *ngIf="population">
+                 
+                        <dt><span>Année</span></dt>
+                        <dd>
+                            <span>{{population.anneeRecensement}}</span>
+                        </dd>
+                         
+                        <dt><span>Nombre hommes</span></dt>
+                        <dd>
+                            
+                            <span>
+                                {{population.nbHomme}} 
+                         </span>
+                        </dd>
+                        <dt><span>Nombre femmes</span></dt>
+                        <dd>
+                             
+                            <span>
+                                {{population.nbFemme}} 
+                         </span>
+                        </dd>
+
+                        <dt><span>Total</span></dt>
+                        <dd>
+                            <span>
+                                 {{population.nbTotal}} 
+                          </span>
+                        </dd>
+                    </dl>
+
+                 </td>
+
+                </tr>
+            </table>
+           
+           
+           
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/localite', localite.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier </span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,347 @@
+<div class="animated fadeIn">
+            
+        <form class="form-horizontal"  name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+             <div>
+        
+                <div class="form-group" [hidden]="!structure.id">
+                        <h2 id="jhi-structure-heading">Modifier cette Structure: <b>{{structure.libelle}}</b></h2>
+                    </div>
+                    <div class="form-group" [hidden]="structure.id">
+                        <h2 id="jhi-structure-heading">Ajouter une nouvelle Structure</h2>
+                </div>
+             </div>
+                    
+         <!--/.row-->
+         <div class="row">
+             
+            <div class="col-md-6">
+              <div class="card">
+                
+                <div class="card-header">
+                  <strong>Informations</strong> Structure
+                </div>
+                
+                  
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+                                    
+                                   
+                                    <div>
+                                        <jhi-alert-error></jhi-alert-error>
+                                      
+                                        <div class="form-group" >
+                                            <label class="form-control-label" for="field_code">Code</label>
+                                            <input type="text" class="form-control" name="code" id="field_code"
+                                                [(ngModel)]="structure.code" required />
+                                            <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                                                <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.code?.errors?.required">
+                                                Champ obligatoire.
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_sigle">Sigle </label>
+                                            <input type="text" class="form-control" name="sigle" id="field_sigle"
+                                                [(ngModel)]="structure.sigle" required/>
+                                            <div [hidden]="!(editForm.controls.sigle?.dirty && editForm.controls.sigle?.invalid)">
+                                                <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.sigle?.errors?.required">
+                                                Ce champ est obligatoire.
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_libelle">Libelle</label>
+                                            <input type="text" class="form-control" name="libelle" id="field_libelle"
+                                                [(ngModel)]="structure.libelle" required />
+                                            <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                                                <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.libelle?.errors?.required">
+                                                Champ obligatoire.
+                                                </small>
+                                            </div>
+                                        </div>
+        
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_adresse">Adresse</label>
+                                            <input type="text" class="form-control" name="adresse" id="field_adresse"
+                                                [(ngModel)]="structure.adresse" required/>
+                                            <div [hidden]="!(editForm.controls.adresse?.dirty && editForm.controls.adresse?.invalid)">
+                                                <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.adresse?.errors?.required">
+                                                Champ obligatoire.
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_email">Email</label>
+                                            <input type="email" class="form-control" name="email" #emailInput="ngModel"
+                                                [(ngModel)]="structure.email" minlength="5" required maxlength="254" email>
+        
+                                            <div *ngIf="emailInput.dirty && emailInput.invalid">
+                                                <small class="form-text text-danger" *ngIf="emailInput.errors.required">
+                                                    Ce champ est obligatoire.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="emailInput.errors.maxlength">
+                                                    Ce champ ne peut pas dépasser 100 caractères.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="emailInput.errors.minlength">
+                                                    Ce champ doit comporter au moins 5 caractères.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="emailInput.errors.email">
+                                                    Votre email est invalide.
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_telephone">Téléphone</label>
+                                            <input type="text" class="form-control" name="telephone" id="field_telephone"
+                                                [(ngModel)]="structure.telephone" required/>
+                                            <div [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                                                <small class="form-text text-danger"
+                                                [hidden]="!editForm.controls.telephone?.errors?.required">
+                                                Champ obligatoire.
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_fax">Fax</label>
+                                            <input type="text" class="form-control" name="fax" id="field_fax"
+                                                [(ngModel)]="structure.fax"/>
+                                        </div>
+                                        <div class="form-group">
+                                                <label class="form-control-label" for="field_categorie">Catégorie</label>
+                                                <select class="form-control" name="categorie" id="field_categorie" [(ngModel)]="v_categorie" required (change)="getTypestructuresCategorie(v_categorie)" >
+                                                    <option [ngValue]="categorieOption.id" *ngFor="let categorieOption of categories; trackBy: trackCategorieById">{{categorieOption.libelle}}</option> 
+                                                </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-control-label" for="field_type">Type Structure</label>
+                                            <select class="form-control" id="field_type" name="type" [(ngModel)]="structure.type" required >
+                                                <option [ngValue]="typeStructureOption.id === structure.type?.id ? structure.type : typeStructureOption" *ngFor="let typeStructureOption of typestructuresCategorie; trackBy: trackTypeStructureById">{{typeStructureOption.libelle}}</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group" *ngIf="structure?.type?.code === 'DISTRICT'">
+                                            <label class="form-control-label" for="field_pyramideSanitaire">District</label>
+                                            <select class="form-control" id="field_pyramideSanitaire"
+                                                name="pyramideSanitaire" [(ngModel)]="pyramideSanitaire"
+                                                required>
+                                                <option
+                                                    [ngValue]="pyramideSanitaireOption.id === pyramideSanitaire?.id ? pyramideSanitaire : pyramideSanitaireOption"
+                                                    *ngFor="let pyramideSanitaireOption of pyramideSanitaires">
+                                                    {{pyramideSanitaireOption.libelle}}</option>
+                                            </select>
+                                        </div>
+          
+                               
+                            </div>
+                        </div>
+                    </div>
+        
+              </div>
+            </div>
+            <br>
+            <div class="card">
+                <div class="card-header">
+                  <strong>Informations</strong> Localisation
+                </div>
+                  
+                <div class="card-block">
+                    <div class="row justify-content-center">
+                        <div class="col-8">
+                            <div class="form-group">
+                                <label class="form-control-label" for="field_longitude">Longitude </label>
+                                <input type="number" class="form-control" name="longitude" id="field_longitude"
+                                    [(ngModel)]="structure.longitude"/>
+                                
+                            </div>
+                            <div class="form-group">
+                                <label class="form-control-label" for="field_latitude">Latitude </label>
+                                <input type="number" class="form-control" name="latitude" id="field_latitude"
+                                    [(ngModel)]="structure.latitude"/>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+           </div>  
+            <div class="col-md-6">
+                    <div class="card">
+                      
+                      <div class="card-header">
+                        <strong>Informations</strong> Champs d'intervention
+                      </div>
+                      
+                        
+                          <div class="card-block">
+                              <div class="row justify-content-center">
+                                  <div class="col-8">
+                                            
+                                           
+                                          <div>
+                                              <jhi-alert-error></jhi-alert-error>
+                                                                   
+              
+                                              <div class="form-group">
+                                                  <label class="form-control-label" for="field_champIntervention">Champs intervention</label>
+                                                  <select class="form-control" id="field_champIntervention" name="champIntervention" [(ngModel)]="structure.champIntervention" required  >
+                                                      <option [ngValue]="champInterventionOption.id === structure.champIntervention?.id ? structure.champIntervention : champInterventionOption" *ngFor="let champInterventionOption of champInterventions; trackBy: trackChampInterventionById">{{champInterventionOption.libelle}}</option> 
+                                                  </select>
+                                              </div>
+              
+                                              <div class="form-group">
+                                                  <label class="form-control-label" for="field_region">Région</label>
+                                                  <select class="form-control"  id="field_region"  name="region" [(ngModel)]="structure.region" [required]="structure?.champIntervention?.libelle === 'Région' || structure?.champIntervention?.libelle === 'Département' || structure?.champIntervention?.libelle === 'Commune'" (change)="getDepartementsByRegion(structure.region.id)">
+                                                      <option [ngValue]="regionOption.id === structure.region?.id ? structure.region : regionOption" *ngFor="let regionOption of regions; trackBy: trackRegionById">{{regionOption.libelle}}</option> 
+                                                  </select>
+                                              </div>
+              
+                                              <div class="form-group">
+                                                  <label class="form-control-label" for="field_departement">Département</label>
+                                                  <select class="form-control" id="field_departement" name="departement" [(ngModel)]="structure.departement" [required]="structure?.champIntervention?.libelle === 'Département' || structure?.champIntervention?.libelle === 'Commune'" (change)="getCommunesByDepartement(structure.departement.id)" >
+                                                      <option [ngValue]="departementOption.id === structure.departement?.id ? structure.departement : departementOption" *ngFor="let departementOption of departements;">{{departementOption.libelle}}</option> 
+                                                  </select>
+                                              </div>
+              
+                                              <div class="form-group">
+                                                  <label class="form-control-label" for="field_commune">Commune</label>
+                                                  <select class="form-control" id="field_commune" name="commune" [(ngModel)]="structure.commune" [required]="structure?.champIntervention?.libelle === 'Commune'" >
+                                                      <option [ngValue]="communeOption.id === structure.commune?.id ? structure.commune : communeOption" *ngFor="let communeOption of communes; trackBy: trackCommuneById">{{communeOption.libelle}}</option> 
+                                                  </select>
+                                              </div>
+              
+                                          </div>
+                                        
+                                      
+                                  </div>
+                              </div>
+                          </div>
+              
+                    </div>
+
+                    <br *ngIf="bStructureAGerer">
+                    <div class="card" *ngIf="bStructureAGerer">
+                          
+                          <div class="card-header">
+                            <strong>Type Structures</strong> à gérer
+                          </div>
+
+                        <!--  <div class="card-block">
+                                <div class="row justify-content-center">
+                                        <div class="col-8">
+                                
+                                           
+                                            <div class="form-group">
+                                                <label>Type Structure à gérer</label>
+                                                <select class="form-control" multiple name="typeStructuresChoix" [(ngModel)]="typeStructuresChoix">
+                                                    <option *ngFor="let typeStructure of typestructures" [value]="typeStructure"  [selected]="verifTypeStructure(typeStructure.id)">{{ typeStructure.categorie.libelle }} -- {{typeStructure.libelle}}</option>
+                                                </select>
+                                            </div>
+                                        </div> 
+                                </div>    
+                          </div>-->
+                          <br>
+                          <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-10">                     
+                                           
+                                    <div class="form-group">
+                                        <div class="table-responsive" *ngIf="checklistTypeStructures">
+                                            <table class="table table-striped">
+                                                
+                                                <tbody>
+                                                <tr *ngFor="let typestructure of checklistTypeStructures | slice: (page-1) * pageSize : (page-1) * pageSize + pageSize">
+                                                    <td><input  type="checkbox"  id="typestructureSelected" name="typestructureSelected" [checked]="typestructure.isSelected" (change) ="getCheckedItemList(typestructure)"></td>
+                                                    <td>{{typestructure.code}}</td>
+                                                    <td>{{typestructure.libelle}}</td>                                                    
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div *ngIf="checklistTypeStructures && checklistTypeStructures.length">
+                                            
+                                            <div class="row justify-content-center">
+                                               
+                                                <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="checklistTypeStructures.length"></ngb-pagination>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+
+                    
+                    <br>
+                    <div class="card cadre">
+                        <div class="card-header">
+                          <strong>Informations</strong> Contact
+                        </div>
+                          
+                        <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-8">
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_contactNom">Nom </label>
+                                        <input type="text" class="form-control" name="contactNom" id="field_contactNom"
+                                            [(ngModel)]="structure.contactNom"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_contactTelephone">Téléphone </label>
+                                        <input type="text" class="form-control" name="contactTelephone" id="field_contactTelephone"
+                                            [(ngModel)]="structure.contactTelephone"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-label" for="field_contactEmail">Email </label>
+                                        <input type="email" class="form-control" name="contactEmail" id="field_contactEmail"
+                                            [(ngModel)]="structure.contactEmail" #contactEmail="ngModel" minlength="5" maxlength="254" email/>
+                                            <div *ngIf="contactEmail.dirty && contactEmail.invalid">
+                                                <small class="form-text text-danger" *ngIf="contactEmail.errors.required">
+                                                    Ce champ est obligatoire.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="contactEmail.errors.maxlength">
+                                                    Ce champ ne peut pas dépasser 100 caractères.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="contactEmail.errors.minlength">
+                                                    Ce champ doit comporter au moins 5 caractères.
+                                                </small>
+        
+                                                <small class="form-text text-danger" *ngIf="contactEmail.errors.email">
+                                                    Votre email est invalide.
+                                                </small>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>           
+                       
+            </div>
+        
+
+                
+                  <div class="card-footer outer">
+                        <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                        </button>
+                        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                        </button>
+                    </div>
+                </div>
+        
+        </form>
+        <br/><br/>
+        <hr/>
+        <br/>
+
+        
+    </div>

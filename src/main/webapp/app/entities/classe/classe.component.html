@@ -1,0 +1,74 @@
+<div>
+    <h2 id="page-heading">
+        <span>Classes</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-classe"
+            [routerLink]="['/classe/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span>
+                Ajouter une nouvelle Classe
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br />
+    <div class="table-responsive" *ngIf="classes">
+        <table class="table table-striped">
+            <thead>
+                <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+                    <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+                    <th jhiSortBy="libelle" width='20%'><span>Type Plan Comptable</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </th>
+                    <th jhiSortBy="code" width='20%'><span>Code</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </th>
+                    <th jhiSortBy="libelle" width='40%'><span>Libellé</span>
+                        <fa-icon [icon]="'sort'"></fa-icon>
+                    </th>
+                    <th width='10%'></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let classe of classes ;trackBy: trackId">
+                    <!-- <td><a [routerLink]="['/classe', classe.id, 'view' ]">{{classe.id}}</a></td> -->
+                    <td width='20%'>{{classe.typePlanComptable.code}}</td>
+                    <td width='20%'>{{classe.code}}</td>
+                    <td width='40%'>{{classe.libelle}}</td>
+                    <td class="text-right" width='10%'>
+                        <div class="btn-group flex-btn-group-container">
+                            <button type="submit" [routerLink]="['/classe', classe.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                                <fa-icon [icon]="'eye'"></fa-icon>
+                                <span class="d-none d-md-inline">Détails</span>
+                            </button>
+                            <button type="submit" [routerLink]="['/classe', classe.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                                <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                                <span class="d-none d-md-inline">Modifier</span>
+                            </button>
+                            <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'classe/' + classe.id + '/delete'} }]"
+                                replaceUrl="true" queryParamsHandling="merge" class="btn btn-danger btn-sm">
+                                <fa-icon [icon]="'times'"></fa-icon>
+                                <span class="d-none d-md-inline">Supprimer</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- 
+
+    <div *ngIf="classes && classes.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage">
+            </jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5"
+                [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+    -->
+</div>

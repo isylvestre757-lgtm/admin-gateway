@@ -1,0 +1,30 @@
+{
+    "name": "ExclusionMedicament",
+    "fields": [],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "medicament",
+            "otherEntityName": "medicament",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "exclusionMedicament"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "typeAssureur",
+            "otherEntityName": "typeStructure",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "exclusionMedicament"
+        }
+    ],
+    "changelogDate": "20190416123811",
+    "entityTableName": "exclusion_medicament",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

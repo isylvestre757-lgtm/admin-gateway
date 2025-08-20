@@ -1,0 +1,158 @@
+<div>
+    <h2 id="page-heading">
+        <span>Prestataires</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-prestataire" [routerLink]="['/prestataire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+             Ajouter un Prestataire
+            </span>
+        </button>
+        <!-- <div class="row">
+            <div class="col-8 mt-3">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="code, libelle, région, département, commune " [(ngModel)]="motCle">
+                    <div class="input-group-append">
+                      <button class="btn btn-outline-secondary" type="button" (click)="recherche(motCle)">Recherche</button>
+                    </div>
+                  </div>
+            </div>
+        </div> -->
+    </h2>
+
+    <div class="row">
+        <div class="col-10 mt-5 mb-2">
+            <div class="input-group" id="adv-search">
+                <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCle" placeholder="code, libelle, région " />
+                <div class="input-group-btn">
+                    <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <jhi-alert></jhi-alert>
+    <jhi-alert-error></jhi-alert-error>
+    <!-- <br/> -->
+    <div class="table-responsive" *ngIf="prestataires">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libelle</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="contactEmail"><span>Contact Email</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="sigle"><span>Sigle</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="adresse"><span>Adresse</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="telephone"><span>Telephone</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="fax"><span>Fax</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="email"><span>Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="sitWeb"><span>Sit Web</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="horaire"><span>Horaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="latitude"><span>Latitude</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="longitude"><span>Longitude</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="precision"><span>Precision</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="altitude"><span>Altitude</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="contactNom"><span>Contact Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="modePrestataire.id"><span>Mode Prestataire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="region.id"><span>Region</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="departement.id"><span>Departement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="commune.id"><span>Commune</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="typePrestataire.id"><span>Type Prestataire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="pyramideSanitaire.id"><span>Pyramide Sanitaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let prestataire of prestataires ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/prestataire', prestataire.id, 'view' ]">{{prestataire.id}}</a></td> -->
+                <td>{{prestataire.structure.code}}</td>
+                <td>{{prestataire.structure.libelle}}</td>
+                <!-- <td>{{prestataire.contactEmail}}</td> -->
+                <!-- <td>{{prestataire.sigle}}</td> -->
+                <td>{{prestataire.structure?.adresse}}</td>
+                <td>{{prestataire.structure?.telephone}}</td>
+                <!-- <td>{{prestataire.fax}}</td>
+                <td>{{prestataire.email}}</td>
+                <td>{{prestataire.sitWeb}}</td>
+                <td>{{prestataire.horaire}}</td>
+                <td>{{prestataire.latitude}}</td>
+                <td>{{prestataire.longitude}}</td>
+                <td>{{prestataire.precision}}</td>
+                <td>{{prestataire.altitude}}</td>
+                <td>{{prestataire.contactNom}}</td> -->
+                <td>
+                    <div *ngIf="prestataire.modePrestataire">
+                        <a [routerLink]="['../table-valeur', prestataire.modePrestataire?.id, 'view' ]" >{{prestataire.modePrestataire?.libelle}}</a>
+                    </div>
+                </td>
+                <!-- <td>
+                    <div *ngIf="prestataire.region">
+                        <a [routerLink]="['../localite', prestataire.region?.id, 'view' ]" >{{prestataire.region?.libelle}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="prestataire.departement">
+                        <a [routerLink]="['../localite', prestataire.departement?.id, 'view' ]" >{{prestataire.departement?.libelle}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="prestataire.commune">
+                        <a [routerLink]="['../localite', prestataire.commune?.id, 'view' ]" >{{prestataire.commune?.libelle}}</a>
+                    </div>
+                </td> -->
+                <td>
+                    <div *ngIf="prestataire.typePrestataire">
+                        <a [routerLink]="['../type-prestataire', prestataire.typePrestataire?.id, 'view' ]" >{{prestataire.typePrestataire?.libelle}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="prestataire.pyramideSanitaire">
+                        <a [routerLink]="['../pyramide-sanitaire', prestataire.pyramideSanitaire?.id, 'view' ]" >{{prestataire.pyramideSanitaire?.libelle}}</a>
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/prestataire', prestataire.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/prestataire', prestataire.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'prestataire/'+ prestataire.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/specialite-prestataire', prestataire.id, 'prestataire']"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-warning btn-sm">
+                            <fa-icon [icon]="'list'"></fa-icon>
+                            <span class="d-none d-md-inline">Spécialités</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="prestataires && prestataires.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

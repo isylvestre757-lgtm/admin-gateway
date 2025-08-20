@@ -1,0 +1,79 @@
+<div>
+    <h2 id="page-heading">
+        <span>Unités de Prestations</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-unite-prestation" [routerLink]="['/unite-prestation/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une nouvelle Unite Prestation
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="unitePrestations">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="typeService.id"><span>Type Service</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Unités</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="niveau"><span>Niveau</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let unitePrestation of unitePrestations ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/unite-prestation', unitePrestation.id, 'view' ]">{{unitePrestation.id}}</a></td> -->
+              <!--   <td>
+                    <div *ngIf="unitePrestation.typeService">
+                        <a [routerLink]="['../type-service', unitePrestation.typeService?.id, 'view' ]" >{{unitePrestation.typeService?.libelle}}</a>
+                    </div>
+                </td> -->
+                <td>{{unitePrestation.code}}</td>
+                <td>{{unitePrestation.unite}}</td>
+                <td>
+                    
+                        <label *ngIf="unitePrestation.estPS">PS</label>
+                        <label *ngIf="unitePrestation.estCS">CS</label>
+                        <label *ngIf="unitePrestation.estEPS">EPS</label>
+                     
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/unite-prestation', unitePrestation.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/unite-prestation', unitePrestation.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <!-- <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'unite-prestation/'+ unitePrestation.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button> -->
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="unitePrestations && unitePrestations.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+<div>
+    <h2 id="page-heading">
+        <span>Populations</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-population" [routerLink]="['/population/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Create new Population
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="populations">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateInsert"><span>Date Insert</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateUpdate"><span>Date Update</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="userInsert"><span>User Insert</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="userUpdate"><span>User Update</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="version"><span>Version</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="nbHomme"><span>Nb Homme</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="nbFemme"><span>Nb Femme</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="nbTotal"><span>Nb Total</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="populCible"><span>Popul Cible</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="anneeRecensement"><span>Annee Recensement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="localite.id"><span>Localite</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="zoneGeographique.id"><span>Zone Geographique</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let population of populations ;trackBy: trackId">
+                <td><a [routerLink]="['/population', population.id, 'view' ]">{{population.id}}</a></td>
+                <td>{{population.dateInsert | date:'mediumDate'}}</td>
+                <td>{{population.dateUpdate | date:'mediumDate'}}</td>
+                <td>{{population.userInsert}}</td>
+                <td>{{population.userUpdate}}</td>
+                <td>{{population.version}}</td>
+                <td>{{population.nbHomme}}</td>
+                <td>{{population.nbFemme}}</td>
+                <td>{{population.nbTotal}}</td>
+                <td>{{population.populCible}}</td>
+                <td>{{population.anneeRecensement}}</td>
+                <td>
+                    <div *ngIf="population.localite">
+                        <a [routerLink]="['../localite', population.localite?.id, 'view' ]" >{{population.localite?.id}}</a>
+                    </div>
+                </td>
+                <td>
+                    <div *ngIf="population.zoneGeographique">
+                        <a [routerLink]="['../table-valeur', population.zoneGeographique?.id, 'view' ]" >{{population.zoneGeographique?.id}}</a>
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/population', population.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">View</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/population', population.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Edit</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', 'population', { outlets: { popup: population.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Delete</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="populations && populations.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

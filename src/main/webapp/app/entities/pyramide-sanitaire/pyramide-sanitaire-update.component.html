@@ -1,0 +1,116 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+           
+            <div class="form-group" [hidden]="pyramideSanitaire.id">
+                <h2 id="jhi-pyramide-sanitaire-heading">Ajouter une nouvelle Pyramide Sanitaire</h2>
+            </div>
+            <div class="form-group" [hidden]="!pyramideSanitaire.id">
+                <h2 id="jhi-pyramide-sanitaire-heading">Modifier cette Pyramide Sanitaire: <b>{{pyramideSanitaire.libelle}}</b></h2>
+            </div>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <!-- <div class="form-group" [hidden]="!pyramideSanitaire.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="pyramideSanitaire.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="pyramideSanitaire.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        This field is required.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libelle</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="pyramideSanitaire.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        This field is required.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_contactNom">Contact Nom</label>
+                    <input type="text" class="form-control" name="contactNom" id="field_contactNom"
+                        [(ngModel)]="pyramideSanitaire.contactNom" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_contactTelephone">Contact Telephone</label>
+                    <input type="text" class="form-control" name="contactTelephone" id="field_contactTelephone"
+                        [(ngModel)]="pyramideSanitaire.contactTelephone" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_contactEmail">Contact Email</label>
+                    <input type="text" class="form-control" name="contactEmail" id="field_contactEmail"
+                        [(ngModel)]="pyramideSanitaire.contactEmail" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_adresseStructure">Adresse Structure</label>
+                    <input type="text" class="form-control" name="adresseStructure" id="field_adresseStructure"
+                        [(ngModel)]="pyramideSanitaire.adresseStructure" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_telephoneStructure">Telephone Structure</label>
+                    <input type="text" class="form-control" name="telephoneStructure" id="field_telephoneStructure"
+                        [(ngModel)]="pyramideSanitaire.telephoneStructure" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_emailStructure">Email Structure</label>
+                    <input type="text" class="form-control" name="emailStructure" id="field_emailStructure"
+                        [(ngModel)]="pyramideSanitaire.emailStructure" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_niveau">Niveau</label>
+                    <select class="form-control" id="field_niveau" name="niveau" [(ngModel)]="pyramideSanitaire.niveau"  required>
+                        <option *ngIf="!editForm.value.niveau" [ngValue]="null" selected></option>
+                        <option [ngValue]="tableValeurOption.id === pyramideSanitaire.niveau?.id ? pyramideSanitaire.niveau : tableValeurOption" *ngFor="let tableValeurOption of tablevaleurs; trackBy: trackTableValeurById">{{tableValeurOption.libelle}}</option>
+                    </select>
+                </div>
+                <div [hidden]="!(editForm.controls.niveau?.dirty && editForm.controls.niveau?.invalid)">
+                    <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.niveau?.errors?.required">
+                        This field is required.
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_pyramideSanitaire">Pyramide Sanitaire</label>
+                    <select class="form-control" id="field_pyramideSanitaire" name="pyramideSanitaire" [(ngModel)]="pyramideSanitaire.pyramideSanitaire" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="pyramideSanitaireOption.id === pyramideSanitaire.pyramideSanitaire?.id ? pyramideSanitaire.pyramideSanitaire : pyramideSanitaireOption" *ngFor="let pyramideSanitaireOption of pyramidesanitaires; trackBy: trackPyramideSanitaireById">{{pyramideSanitaireOption.libelle}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_region">Region</label>
+                    <select class="form-control" id="field_region" name="region" [(ngModel)]="pyramideSanitaire.region" (change)="getDepartementByRegion(pyramideSanitaire.region.id)">
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="localiteOption.id === pyramideSanitaire.region?.id ? pyramideSanitaire.region : localiteOption" *ngFor="let localiteOption of localites; trackBy: trackLocaliteById">{{localiteOption.libelle}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_departement">Departement</label>
+                    <select class="form-control" id="field_departement" name="departement" [(ngModel)]="pyramideSanitaire.departement" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="localiteOption.id === pyramideSanitaire.departement?.id ? pyramideSanitaire.departement : localiteOption" *ngFor="let localiteOption of departements; trackBy: trackLocaliteById">{{localiteOption.libelle}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
