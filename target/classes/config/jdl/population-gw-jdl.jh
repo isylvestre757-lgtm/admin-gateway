@@ -1,0 +1,15 @@
+entity Population {
+   dateInsert LocalDate,
+   dateUpdate LocalDate,
+   userInsert Long,
+   userUpdate Long,
+   version Integer,
+   nbHomme Integer,
+   nbFemme Integer,
+   nbTotal Integer,
+   populCible Integer
+}
+
+ 
+skipServer * 
+paginate * with pagination

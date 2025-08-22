@@ -1,0 +1,22 @@
+entity ModePaiement {
+    code String required,
+    name String required,
+    parametres String 
+
+}
+
+entity PartenaireCtm {
+
+    code String required,
+    name String required,
+    description String 
+}
+
+relationship ManyToOne {
+ModePaiement {partenaire} to PartenaireCtm
+
+}
+
+skipServer PartenaireCtm,ModePaiement 
+
+paginate * with pagination

@@ -1,0 +1,29 @@
+entity Structure {
+	code String required,
+	libelle String required
+}
+
+entity TypeStructure {
+	code String required,
+	libelle String required
+	
+}
+
+entity Categorie {
+    code String required,
+    libelle String required
+}
+ 
+relationship ManyToOne {
+	
+	TypeStructure {categorie} to Categorie
+}
+
+relationship ManyToOne {
+	
+	Structure {type} to TypeStructure
+}
+
+skipServer * 
+
+paginate * with pagination

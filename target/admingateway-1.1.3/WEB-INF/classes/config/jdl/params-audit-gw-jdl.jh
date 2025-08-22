@@ -1,0 +1,20 @@
+entity Parametrage {
+    key String required unique
+    value String  
+}
+
+entity TraceUtilisateur {
+userId Long,
+personneId Long,
+structureId Long,
+roleId Long,
+action String,
+tableName String
+userInsert Long,
+dateInsert LocalDate,
+dateLastUpdate LocalDate
+    
+}
+
+skipServer * 
+paginate * with pagination

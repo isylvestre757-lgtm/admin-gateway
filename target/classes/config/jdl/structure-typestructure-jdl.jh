@@ -1,0 +1,10 @@
+entity StructureTypeStructure {
+	codeStructure String required,
+	codeTypeStructure String required
+}
+ 
+skipServer * 
+
+paginate * with pagination
+
+

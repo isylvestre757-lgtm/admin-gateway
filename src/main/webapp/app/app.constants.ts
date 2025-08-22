@@ -13,19 +13,19 @@ export const SERVER_API_SITFAC_URL = 'https://sitfacbksigicmu.sec.gouv.sn/';
 export const SERVER_API_FINANCE_URL = 'https://financesigicmu.sec.gouv.sn/';
 export const SERVER_API_STOCK_URL = 'https://gestocksigicmu.sec.gouv.sn/';*/
 
-/*export const SERVER_API_SITFAC_URL = 'http://localhost:7071/';
+export const SERVER_API_SITFAC_URL = 'http://localhost:7071/';
 export const SERVER_API_FINANCE_URL = 'http://localhost:6061/';
 export const SERVER_API_GESTAM_URL = 'http://localhost:9091/';
 export const SERVER_API_GESTUDAM_URL = 'http://localhost:3031/';
 export const SERVER_API_ADMIN_URL = 'http://localhost:8081/';
-export const SERVER_API_STOCK_URL = 'http://localhost:5051/';*/
+export const SERVER_API_STOCK_URL = 'http://localhost:5051/';
 
-export const SERVER_API_ADMIN_URL = 'http://gestamo.anacmu.sn:8081/';
-export const SERVER_API_GESTAM_URL = 'http://gestamo.anacmu.sn:9091/';
-export const SERVER_API_ADMINGATWAY_URL = 'http://gestamo.anacmu.sn:8082/';
-export const SERVER_API_SITFAC_URL = 'http://gestamo.anacmu.sn:7071/';
-export const SERVER_API_FINANCE_URL = 'http://gestamo.anacmu.sn:6061/';
-export const SERVER_API_STOCK_URL = 'http://gestamo.anacmu.sn:5051/';
+// export const SERVER_API_ADMIN_URL = 'http://gestamo.anacmu.sn:8081/';
+// export const SERVER_API_GESTAM_URL = 'http://gestamo.anacmu.sn:9091/';
+// export const SERVER_API_ADMINGATWAY_URL = 'http://gestamo.anacmu.sn:8082/';
+// export const SERVER_API_SITFAC_URL = 'http://gestamo.anacmu.sn:7071/';
+// export const SERVER_API_FINANCE_URL = 'http://gestamo.anacmu.sn:6061/';
+// export const SERVER_API_STOCK_URL = 'http://gestamo.anacmu.sn:5051/';
 
 // Déploiement SENUM //
 /*

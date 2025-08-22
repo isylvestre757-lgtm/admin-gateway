@@ -1,0 +1,40 @@
+
+entity TypeStructure{
+
+} 
+
+entity ExclusionMedicament{
+}
+
+entity ExclusionPrestation{
+
+}
+ 
+entity Medicament{
+
+}
+
+entity Prestation{
+
+}
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    ExclusionMedicament{medicament} to Medicament
+    ExclusionMedicament{typeAssureur} to TypeStructure   
+}
+
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    ExclusionPrestation{prestation} to Prestation
+    ExclusionPrestation{typeAssureur} to TypeStructure
+}
+
+
+skipServer * 
+paginate * with pagination
+

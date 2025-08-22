@@ -1,0 +1,152 @@
+entity Appli {
+   name String required,
+   description String
+}
+
+entity Fonctionnalite {
+	code String required ,
+	libelle String required,
+	description String 
+	icon String ,
+    active Boolean,
+    routerLink String   
+}
+
+entity Module {
+	code String required,
+	libelle String required,
+	description String,
+	icon String ,
+    active Boolean,
+    routerLink String    
+		
+}
+
+
+entity Action {
+	code String required,
+	libelle String required,
+	description String 
+}
+
+entity Role {
+	code String required,
+	libelle String required,
+	description String 
+	
+}
+
+entity Personne {
+    nom String required ,
+	prenom String required ,
+	sexe Sexe ,
+	telephone String ,
+	email String ,
+	cin String ,
+	matricule String ,
+	lieuNaissance String,
+	dateNaissance LocalDate,
+	fonction String  
+}
+
+ 
+entity Affectation{
+
+	codeStructure String required,
+	codeRole String required,
+	userId Long required
+}
+ 
+
+ entity Structure {
+	code String required,
+	libelle String required
+}
+entity TypeStructure {
+	code String required,
+	libelle String required
+	
+}
+
+entity Categorie {
+    code String required,
+    libelle String required
+}
+
+entity Permission {
+    statut Boolean required 
+}
+ 
+entity ModePaiement {
+    code String required,
+    name String required,
+    parametres String 
+
+}
+
+entity PartenaireCtm {
+
+    code String required,
+    name String required,
+    description String 
+}
+
+entity TypeBeneficiaire{
+	code String required,
+	libelle String required
+}
+ 
+entity Medicament{
+	code String required,
+	libelle String required
+}
+ 
+
+entity Nomenclature{
+	code String required,
+	libelle String required
+}
+
+enum Sexe {
+	HOMME,FEMME
+}
+
+relationship ManyToOne  {
+	Module {appli} to Appli		 
+}
+
+relationship ManyToOne  {	 
+	Fonctionnalite {module} to Module	
+}
+
+
+	
+relationship ManyToOne {
+
+	Action {fonctionalite} to Fonctionnalite
+}
+
+relationship ManyToOne {	
+	Permission {role} to Role
+	Permission {action} to Action
+}
+ 
+relationship ManyToOne {
+	
+	Structure {type} to TypeStructure
+}
+
+relationship ManyToOne {
+
+ModePaiement {partenaire} to PartenaireCtm
+
+}
+
+relationship OneToOne {
+  Medicament{nomenclature} to Nomenclature{medicament}
+}
+
+
+skipServer * 
+paginate * with pagination
+

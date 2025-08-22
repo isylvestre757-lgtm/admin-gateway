@@ -1,0 +1,23 @@
+entity TypeStructure {
+	code String required,
+	libelle String required
+	
+}
+
+entity Role {
+	code String required,
+	libelle String required,
+	description String 
+	
+}
+
+
+entity RoleTypeStructure {}
+
+relationship ManyToOne {
+	RoleTypeStructure {role} to Role,
+    RoleTypeStructure {typeStructure} to TypeStructure
+}
+
+skipServer * 
+paginate * with pagination
